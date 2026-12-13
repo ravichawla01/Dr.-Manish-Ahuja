@@ -657,7 +657,7 @@
             <span class="faq-arrow">▼</span>
           </button>
           <div class="faq-answer">
-            You can book an appointment by calling 0172-5212000, sending a WhatsApp message to 7814959215, filling the contact form on this page, or visiting Max Superspecialty Hospital, Mohali OPD. Same-day and urgent consultations are available.
+            You can book an appointment online using our Google Calendar appointment schedule in the Appointment section on this page, by calling 0172-5212000, sending a WhatsApp message to 7814959215, or visiting Max Superspecialty Hospital, Mohali / Ahuja Diagnostic Centre &amp; Kidney Care Clinic, Kharar OPD. Same-day and urgent consultations are available.
           </div>
         </div>
         <div class="faq-item" id="faq3">
@@ -700,85 +700,55 @@
     </div>
   </section>
 
-  <!-- ===== CONTACT SECTION ===== -->
+  <!-- ===== APPOINTMENT & CONTACT SECTION ===== -->
   <section class="contact-section" id="contact">
     <div class="section-container">
       <div class="section-header">
-        <div class="section-label">Get In Touch</div>
+        <div class="section-label">Online Appointment</div>
         <h2 class="section-title">Book a Consultation</h2>
-        <p class="section-desc">Schedule an appointment with Dr. Ahuja — in-person or video consultation available</p>
+        <p class="section-desc">Schedule your appointment directly via Google Calendar — in-person or video consultation available</p>
       </div>
       <div class="contact-grid">
         <div class="contact-form-col">
-          <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="patient-name">Full Name *</label>
-                <input type="text" id="patient-name" name="name" placeholder="Your full name" required />
+          <div class="appointment-redirect-card" id="appointment-booking-card">
+            <div class="appt-badge">📅 Instant Slot Booking</div>
+            <h3>Schedule Your Appointment Online</h3>
+            <p class="appt-redirect-desc">
+              Select your preferred date and consultation time directly on Dr. Manish Ahuja&rsquo;s official Google Calendar booking page for fast, confirmed scheduling.
+            </p>
+            <div class="appt-highlights">
+              <div class="appt-highlight-item">
+                <span class="appt-hl-icon">🏥</span>
+                <div>
+                  <strong id="appt-clinic1-name">Max Superspecialty Hospital, Mohali</strong>
+                  <span>Phase 6, Mohali · Urology &amp; Robotic Surgery OPD</span>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="patient-phone">Phone Number *</label>
-                <input type="tel" id="patient-phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
+              <div class="appt-highlight-item">
+                <span class="appt-hl-icon">🩺</span>
+                <div>
+                  <strong id="appt-clinic2-name">Ahuja Diagnostic Centre &amp; Kidney Care Clinic</strong>
+                  <span>Sector 123, Kharar · Mob: 9056177788</span>
+                </div>
               </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="patient-email">Email Address</label>
-                <input type="email" id="patient-email" name="email" placeholder="your@email.com" />
-              </div>
-              <div class="form-group">
-                <label for="patient-city">City / Location</label>
-                <input type="text" id="patient-city" name="city" placeholder="Your city" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="concern">Primary Concern *</label>
-              <select id="concern" name="concern" required>
-                <option value="">Select your concern...</option>
-                <option>Kidney Stone</option>
-                <option>Kidney Cancer / Tumor</option>
-                <option>Prostate Enlargement (BPH)</option>
-                <option>Prostate Cancer</option>
-                <option>Bladder Cancer</option>
-                <option>Bladder / Urinary Issues</option>
-                <option>Robotic Surgery Enquiry</option>
-                <option>Male Sexual Health</option>
-                <option>Second Opinion</option>
-                <option>Other Urology Issue</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="message">Message / Brief Description</label>
-              <textarea id="message" name="message" rows="4" placeholder="Briefly describe your symptoms or attach any prior reports information..."></textarea>
-            </div>
-            <div class="form-group consult-type">
-              <label>Preferred Consultation Type</label>
-              <div class="radio-group">
-                <label class="radio-label">
-                  <input type="radio" name="consult" value="in-person" checked />
-                  <span id="consult-inperson-text">🏥 In-Person (Max Superspecialty Hospital, Mohali)</span>
-                </label>
-                <label class="radio-label">
-                  <input type="radio" name="consult" value="clinic-kharar" />
-                  <span id="consult-clinic2-text">🩺 In-Person (Ahuja Diagnostic Centre &amp; Kidney Care Clinic, Kharar)</span>
-                </label>
-                <label class="radio-label">
-                  <input type="radio" name="consult" value="video" />
-                  💻 Video Consultation
-                </label>
+              <div class="appt-highlight-item">
+                <span class="appt-hl-icon">💻</span>
+                <div>
+                  <strong>Video &amp; In-Person Consultations</strong>
+                  <span>Mon – Sat · Choose your convenient time slot online</span>
+                </div>
               </div>
             </div>
-            <button type="submit" class="btn-primary form-submit" id="form-submit-btn">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-              Send Appointment Request
-            </button>
-            <div class="form-success" id="form-success" style="display:none;">
-              ✅ Thank you! Your appointment request has been received. We'll contact you within 2 hours.
-              <div style="margin-top:8px;">
-                <a id="form-success-wa" href="https://wa.me/917814959215" target="_blank" style="color:#0284c7;text-decoration:underline;font-weight:700;">💬 Also send details on WhatsApp →</a>
-              </div>
+            <a href="https://calendar.app.google/mxPdqcNZrv83dyRo8" target="_blank" rel="noopener noreferrer" class="btn-primary appt-calendar-btn" id="book-calendar-btn">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+              Book Appointment on Google Calendar →
+            </a>
+            <div class="appt-alt-actions">
+              <a href="https://wa.me/917814959215" target="_blank" class="appt-alt-btn">💬 WhatsApp Team</a>
+              <a href="tel:01725212000" class="appt-alt-btn" id="appt-call-btn">📞 Call 0172-5212000</a>
             </div>
-          </form>
+            <p class="appt-note">You will be redirected to Google Calendar to pick an available slot.</p>
+          </div>
         </div>
         <div class="contact-info-col">
           <div class="contact-card">

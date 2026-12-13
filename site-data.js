@@ -72,7 +72,7 @@ window.DR_AHUJA_DATA = {
   ],
   faq: [
     { id: 1, q: "What is the advantage of robotic surgery over open surgery?", a: "Robotic surgery offers 10× magnification, tremor-free precision, smaller incisions, significantly less blood loss, reduced post-operative pain, shorter hospital stay (1–2 days vs 5–7 days), faster return to normal activities (2–3 weeks vs 6–8 weeks), and better functional outcomes (continence, potency preservation)." },
-    { id: 2, q: "How do I get an appointment with Dr. Ahuja?", a: "You can book an appointment by calling 0172-5212000, sending a WhatsApp message to 7814959215, filling the contact form on this page, or visiting Max Superspecialty Hospital, Mohali OPD. Same-day and urgent consultations are available." },
+    { id: 2, q: "How do I get an appointment with Dr. Ahuja?", a: "You can book an appointment online using our Google Calendar appointment schedule in the Appointment section on this page, by calling 0172-5212000, sending a WhatsApp message to 7814959215, or visiting Max Superspecialty Hospital, Mohali / Ahuja Diagnostic Centre & Kidney Care Clinic, Kharar OPD. Same-day and urgent consultations are available." },
     { id: 3, q: "Is robotic surgery more expensive than conventional surgery?", a: "While initial costs may be slightly higher, robotic surgery often results in shorter hospital stays, fewer complications, and faster recovery — making it cost-effective overall. Most major health insurance plans cover robotic urological surgeries. Please contact us for detailed cost information." },
     { id: 4, q: "What is the treatment for kidney stones?", a: "Treatment depends on stone size and location. Small stones (<5mm) may pass naturally with hydration. For larger stones, options include ESWL (shockwave lithotripsy), ureteroscopy (URS/RIRS) for ureteric stones, or PCNL (percutaneous nephrolithotomy) for large kidney stones. Dr. Ahuja offers all these modalities." },
     { id: 5, q: "Can prostate enlargement (BPH) be treated without open surgery?", a: "Yes, absolutely. Dr. Ahuja offers TURP (transurethral resection of prostate) and HoLEP (holmium laser enucleation) — both endoscopic procedures requiring no external incision. These are the gold standard treatments for BPH with excellent long-term outcomes." },
@@ -94,6 +94,7 @@ window.DR_AHUJA_DATA = {
     wa: "917814959215",
     email: "contact@drmanishahuja.com",
     website: "www.drmanishahuja.com",
+    bookingUrl: "https://calendar.app.google/mxPdqcNZrv83dyRo8",
     fb: "#",
     yt: "#"
   }

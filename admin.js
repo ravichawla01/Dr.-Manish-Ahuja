@@ -83,7 +83,7 @@ const DEFAULTS = {
   ],
   faq: [
     { id: 1, q: 'What is the advantage of robotic surgery over open surgery?', a: 'Robotic surgery offers 10× magnification, tremor-free precision, smaller incisions, significantly less blood loss, reduced post-operative pain, shorter hospital stay (1–2 days vs 5–7 days), faster return to normal activities (2–3 weeks vs 6–8 weeks), and better functional outcomes.' },
-    { id: 2, q: 'How do I get an appointment with Dr. Ahuja?', a: 'You can book an appointment by calling our helpline 0172-5212000, sending a WhatsApp message to 7814959215, filling the contact form on this page, or visiting Max Superspecialty Hospital, Mohali OPD. Same-day and urgent consultations are available.' },
+    { id: 2, q: 'How do I get an appointment with Dr. Ahuja?', a: 'You can book an appointment online using our Google Calendar appointment schedule in the Appointment section on this page, by calling our helpline 0172-5212000, sending a WhatsApp message to 7814959215, or visiting Max Superspecialty Hospital, Mohali / Ahuja Diagnostic Centre & Kidney Care Clinic, Kharar OPD. Same-day and urgent consultations are available.' },
     { id: 3, q: 'Is robotic surgery more expensive than conventional surgery?', a: 'While initial costs may be slightly higher, robotic surgery often results in shorter hospital stays, fewer complications, and faster recovery — making it cost-effective overall. Most major health insurance plans cover robotic urological surgeries.' },
     { id: 4, q: 'What is the treatment for kidney stones?', a: 'Treatment depends on stone size and location. Small stones (<5mm) may pass naturally with hydration. For larger stones, options include ESWL, ureteroscopy (URS/RIRS) for ureteric stones, or PCNL for large kidney stones.' },
     { id: 5, q: 'Can prostate enlargement (BPH) be treated without open surgery?', a: 'Yes. Dr. Ahuja offers TURP (transurethral resection of prostate) and HoLEP (holmium laser enucleation) — both endoscopic procedures requiring no external incision.' },
@@ -105,6 +105,7 @@ const DEFAULTS = {
     wa: '917814959215',
     email: 'contact@drmanishahuja.com',
     website: 'www.drmanishahuja.com',
+    bookingUrl: 'https://calendar.app.google/mxPdqcNZrv83dyRo8',
     fb: '#',
     yt: '#'
   }
@@ -288,6 +289,17 @@ function loadData() {
   }
   if (siteData.contact && siteData.contact.clinic2Name === 'Ahuja Diagnostic Centre') {
     siteData.contact.clinic2Name = DEFAULTS.contact.clinic2Name;
+  }
+  if (siteData.contact && (!siteData.contact.bookingUrl || siteData.contact.bookingUrl === 'https://calendar.app.google/pEAP6hYr2eLYeUj47')) {
+    siteData.contact.bookingUrl = DEFAULTS.contact.bookingUrl;
+  }
+  if (Array.isArray(siteData.faq)) {
+    siteData.faq = siteData.faq.map(f => {
+      if (f.a && f.a.includes('filling the contact form on this page')) {
+        return { ...f, a: DEFAULTS.faq[1].a };
+      }
+      return f;
+    });
   }
   if (!siteData._updatedAt) {
     siteData._updatedAt = baseDefaults._updatedAt || Date.now();
@@ -997,6 +1009,7 @@ function loadContactForm() {
   setValue('contactWA', c.wa);
   setValue('contactEmail', c.email);
   setValue('contactWebsite', c.website);
+  setValue('contactBookingUrl', c.bookingUrl !== undefined ? c.bookingUrl : DEFAULTS.contact.bookingUrl);
   setValue('socialFB', c.fb);
   setValue('socialYT', c.yt);
   loadedSections.contact = true;
@@ -1009,7 +1022,7 @@ function _collectContactFromForm() {
     clinic2Name: 'clinic2Name', clinic2Addr: 'clinic2Addr', clinic2Phone: 'clinic2Phone',
     opdDays: 'opdDays', opdHours: 'opdHours', emergency: 'emergency',
     phone1: 'contactPhone1', phone2: 'contactPhone2', wa: 'contactWA', email: 'contactEmail',
-    website: 'contactWebsite', fb: 'socialFB', yt: 'socialYT'
+    website: 'contactWebsite', bookingUrl: 'contactBookingUrl', fb: 'socialFB', yt: 'socialYT'
   };
   for (const [key, id] of Object.entries(fields)) {
     siteData.contact[key] = getValue(id);

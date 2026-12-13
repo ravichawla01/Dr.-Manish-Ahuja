@@ -313,15 +313,18 @@ function loadAdminData(directPayload) {
       if (data.faq && data.faq.length > 0) {
         const fg = document.querySelector('.faq-grid');
         if (fg) {
-          fg.innerHTML = data.faq.map((f, i) =>
-            '<div class="faq-item" id="faq' + (i + 1) + '">' +
+          fg.innerHTML = data.faq.map((f, i) => {
+            const ans = (f.a && f.a.includes('filling the contact form on this page') && fileData && fileData.faq && fileData.faq[1])
+              ? fileData.faq[1].a
+              : f.a;
+            return '<div class="faq-item" id="faq' + (i + 1) + '">' +
               '<button class="faq-question" onclick="toggleFAQ(\'faq' + (i + 1) + '\')">' +
                 escHTML(f.q) +
                 '<span class="faq-arrow">\u25BC</span>' +
               '</button>' +
-              '<div class="faq-answer">' + escHTML(f.a) + '</div>' +
-            '</div>'
-          ).join('');
+              '<div class="faq-answer">' + escHTML(ans) + '</div>' +
+            '</div>';
+          }).join('');
         }
       }
 
@@ -333,8 +336,9 @@ function loadAdminData(directPayload) {
           document.querySelectorAll('a[href^="tel:"]').forEach(el => {
             if (el.id === 'contact-clinic2-phone' || el.id === 'footer-clinic2-phone') return;
             el.href = cleanTel;
-            // Preserve SVG icon inside #btn-call ("Call Now")
-            if (el.id !== 'btn-call' && !el.querySelector('svg')) {
+            if (el.id === 'appt-call-btn') {
+              el.textContent = '\uD83D\uDCDE Call ' + c.phone1;
+            } else if (el.id !== 'btn-call' && !el.querySelector('svg')) {
               el.textContent = c.phone1;
             }
           });
@@ -364,6 +368,8 @@ function loadAdminData(directPayload) {
           if (dl) dl.textContent = 'Da Vinci Robotic System \u00B7 ' + c.hospital;
           const ip = document.getElementById('consult-inperson-text');
           if (ip) ip.textContent = '\uD83C\uDFE5 In-Person (' + c.hospital + ')';
+          const ac1 = document.getElementById('appt-clinic1-name');
+          if (ac1) ac1.textContent = c.hospital;
         }
         const addrEl = document.getElementById('contact-address');
         if (addrEl && (c.hospital || c.addr1 || c.addr2)) {
@@ -372,8 +378,14 @@ function loadAdminData(directPayload) {
         }
         // Second clinic address (Ahuja Diagnostic Centre & Kidney Care Clinic, Kharar)
         const defC = (fileData && fileData.contact) || {};
+        const calBtn = document.getElementById('book-calendar-btn');
+        let bUrl = c.bookingUrl || defC.bookingUrl;
+        if (bUrl === 'https://calendar.app.google/pEAP6hYr2eLYeUj47' && defC.bookingUrl) bUrl = defC.bookingUrl;
+        if (calBtn && bUrl) calBtn.href = bUrl;
         let c2Name = c.clinic2Name !== undefined ? c.clinic2Name : defC.clinic2Name;
         if (c2Name === 'Ahuja Diagnostic Centre' && defC.clinic2Name) c2Name = defC.clinic2Name;
+        const ac2 = document.getElementById('appt-clinic2-name');
+        if (ac2 && c2Name) ac2.textContent = c2Name;
         const c2Addr = c.clinic2Addr !== undefined ? c.clinic2Addr : defC.clinic2Addr;
         const c2Phone = c.clinic2Phone !== undefined ? c.clinic2Phone : defC.clinic2Phone;
         const c2Item = document.getElementById('contact-clinic2-item');
@@ -761,102 +773,9 @@ function initSmoothScroll() {
   });
 }
 
-// ===== FORM SUBMISSION =====
+// ===== APPOINTMENT BOOKING SECTION =====
 function initFormSubmit() {
-  // handled by inline onsubmit
-}
-
-function handleFormSubmit(e) {
-  e.preventDefault();
-  const form = e.target;
-  const btn = document.getElementById('form-submit-btn');
-  const success = document.getElementById('form-success');
-
-  if (success) success.style.display = 'none';
-
-  const formData = new FormData(form);
-  const name = (formData.get('name') || document.getElementById('patient-name')?.value || '').toString().trim();
-  const phone = (formData.get('phone') || document.getElementById('patient-phone')?.value || '').toString().trim();
-  const email = (formData.get('email') || document.getElementById('patient-email')?.value || '').toString().trim();
-  const city = (formData.get('city') || document.getElementById('patient-city')?.value || '').toString().trim();
-  const concern = (formData.get('concern') || document.getElementById('concern')?.value || '').toString().trim();
-  const message = (formData.get('message') || document.getElementById('message')?.value || '').toString().trim();
-  const checkedConsult = form.querySelector('input[name="consult"]:checked');
-  const consultType = (formData.get('consult') || (checkedConsult ? checkedConsult.value : 'in-person')).toString();
-
-  if (!name || !phone || !concern) {
-    alert('Please fill in your Full Name, Phone Number, and Primary Concern.');
-    return;
-  }
-
-  btn.textContent = 'Sending...';
-  btn.style.opacity = '0.7';
-  btn.disabled = true;
-
-  const appointment = {
-    id: 'appt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    name,
-    phone,
-    email,
-    city,
-    concern,
-    message,
-    type: consultType,
-    status: 'Pending',
-    date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
-  };
-
-  // Save to localStorage for admin panel
-  try {
-    let existing = [];
-    try {
-      const parsed = JSON.parse(localStorage.getItem('drAhujaAppointments') || '[]');
-      if (Array.isArray(parsed)) existing = parsed;
-    } catch (e2) { existing = []; }
-    existing.push(appointment);
-    localStorage.setItem('drAhujaAppointments', JSON.stringify(existing));
-  } catch (err) {
-    console.warn('Could not save appointment to localStorage:', err);
-  }
-
-  // Broadcast live to open admin tabs & opener
-  if (_syncChannel) {
-    try { _syncChannel.postMessage({ type: 'DR_AHUJA_NEW_APPT', appointment }); } catch (err) {}
-  }
-  if (window.opener && !window.opener.closed) {
-    try { window.opener.postMessage({ type: 'DR_AHUJA_NEW_APPT', appointment }, '*'); } catch (err) {}
-  }
-
-  // Update optional WhatsApp confirmation link with patient details
-  const waLink = document.getElementById('form-success-wa');
-  if (waLink) {
-    const baseWa = (waLink.getAttribute('href') || 'https://wa.me/917814959215').split('?')[0];
-    const msgText =
-      'Hello Dr. Manish Ahuja Team, I would like to book a ' +
-      (consultType === 'video' ? 'Video' : consultType === 'clinic-kharar' ? 'In-Person (Ahuja Diagnostic Centre & Kidney Care Clinic, Kharar)' : 'In-Person (Max Hospital, Mohali)') + ' consultation.\n' +
-      'Name: ' + name + '\n' +
-      'Phone: ' + phone + '\n' +
-      (city ? 'City: ' + city + '\n' : '') +
-      'Concern: ' + concern +
-      (message ? '\nNotes: ' + message : '');
-    waLink.href = baseWa + '?text=' + encodeURIComponent(msgText);
-  }
-
-  setTimeout(() => {
-    btn.textContent = '\u2705 Request Sent!';
-    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-    if (success) {
-      success.style.display = 'block';
-      success.style.animation = 'fadeInUp 0.5s ease both';
-    }
-    form.reset();
-    setTimeout(() => {
-      btn.innerHTML = `<svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Send Appointment Request`;
-      btn.style.background = '';
-      btn.style.opacity = '1';
-      btn.disabled = false;
-    }, 3500);
-  }, 450);
+  // Appointment form replaced by Google Calendar booking redirect
 }
 
 // ===== FAQ TOGGLE =====
