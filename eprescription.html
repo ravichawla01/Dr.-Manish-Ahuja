@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Prescription Software – Dr. Manish Ahuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="eprescription.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0c1a2e;
+      min-height: 100vh;
+    }
+    .rx-standalone-nav {
+      background: #0b1629;
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .rx-sn-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .rx-sn-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid #0ea5e9;
+    }
+    .rx-sn-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .rx-sn-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      transition: background 0.2s;
+    }
+    .rx-sn-links a:hover { background: rgba(14,165,233,0.3); }
+    .rx-standalone-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 22px 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="rx-standalone-nav">
+    <div class="rx-sn-brand">
+      <img src="doctor.jpg" alt="Dr. Manish Ahuja"/>
+      <div>
+        <div>Dr. Manish Ahuja – MBBS, MS, MCh | Director Urology &amp; Robotic Surgery</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.65);font-weight:500;">Reg. No. PMC 30820 · Max Superspecialty Hospital, Mohali &amp; Ahuja Diagnostic Centre &amp; Kidney Care Clinic, Kharar</div>
+      </div>
+    </div>
+    <div class="rx-sn-links">
+      <a href="admin.html">⚙️ Admin Panel</a>
+      <a href="index.html" target="_blank">🌐 Website</a>
+    </div>
+  </header>
+
+  <main class="rx-standalone-wrap">
+    <div id="rxStandaloneMount"></div>
+  </main>
+
+  <script src="site-data.js"></script>
+  <script src="eprescription.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.EPrescriptionApp) {
+        window.EPrescriptionApp.init('rxStandaloneMount', { standalone: true });
+      }
+    });
+  </script>
+</body>
+</html>

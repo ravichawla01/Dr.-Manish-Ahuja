@@ -1,0 +1,748 @@
+/* ============================================================
+   DR. MANISH AHUJA – E-PRESCRIPTION SOFTWARE STYLES
+   Shared between Admin Panel Tab & Standalone eprescription.html
+   ============================================================ */
+
+.rx-app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Top Toolbar */
+.rx-toolbar {
+  background: linear-gradient(135deg, #0b1629 0%, #0f2744 100%);
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(11, 22, 41, 0.16);
+}
+.rx-tb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rx-logo-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0ea5e9, #0d9488);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+  flex-shrink: 0;
+}
+.rx-tb-title h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+}
+.rx-tb-title p {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 2px 0 0;
+}
+.rx-tb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rx-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.rx-btn:hover { transform: translateY(-1px); }
+.rx-btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #0d9488);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+.rx-btn-success {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+}
+.rx-btn-wa {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #fff;
+}
+.rx-btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.rx-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Split Workspace */
+.rx-workspace {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.08fr) minmax(380px, 0.92fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .rx-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Editor Pane */
+.rx-editor-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rx-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 10px rgba(12, 26, 46, 0.05);
+}
+.rx-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #f1f5f9;
+}
+.rx-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rx-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.rx-grid-3 {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.9fr;
+  gap: 10px;
+}
+.rx-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .rx-grid-2, .rx-grid-3, .rx-grid-5 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rx-field label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.rx-field input,
+.rx-field select,
+.rx-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #0c1a2e;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.rx-field input:focus,
+.rx-field select:focus,
+.rx-field textarea:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.12);
+}
+
+/* Clinic Switch Pills */
+.rx-clinic-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rx-clinic-pill {
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+.rx-clinic-pill strong {
+  display: block;
+  font-size: 12.5px;
+  color: #0c1a2e;
+}
+.rx-clinic-pill span {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+.rx-clinic-pill.active {
+  border-color: #0ea5e9;
+  background: rgba(14, 165, 233, 0.08);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.15);
+}
+.rx-clinic-pill.active strong { color: #0369a1; }
+
+/* Quick Templates & Chips */
+.rx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rx-chip {
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.rx-chip:hover {
+  border-color: #0ea5e9;
+  color: #0284c7;
+  background: rgba(14, 165, 233, 0.06);
+}
+.rx-chip.active {
+  background: linear-gradient(135deg, #0ea5e9, #0d9488);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Medicine Rows */
+.rx-med-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rx-med-row {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rx-med-top {
+  display: grid;
+  grid-template-columns: 78px 1fr 30px;
+  gap: 6px;
+  align-items: center;
+}
+.rx-med-bottom {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 0.85fr 1.15fr;
+  gap: 6px;
+}
+@media (max-width: 640px) {
+  .rx-med-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.rx-med-row input,
+.rx-med-row select {
+  padding: 7px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-family: inherit;
+  background: #fff;
+  color: #0c1a2e;
+}
+.rx-med-del {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 800;
+}
+.rx-med-del:hover { background: #ef4444; color: #fff; }
+.rx-add-med-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px dashed #0ea5e9;
+  background: rgba(14, 165, 233, 0.08);
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rx-add-med-btn:hover { background: #0ea5e9; color: #fff; }
+
+/* Saved Prescriptions History */
+.rx-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.rx-hist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+.rx-hist-info strong {
+  display: block;
+  font-size: 13px;
+  color: #0c1a2e;
+}
+.rx-hist-info span {
+  font-size: 11px;
+  color: #64748b;
+}
+.rx-hist-btns {
+  display: flex;
+  gap: 6px;
+}
+.rx-hist-btn {
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #0c1a2e;
+}
+.rx-hist-btn:hover { border-color: #0ea5e9; color: #0284c7; }
+.rx-hist-btn.del { color: #dc2626; border-color: #fecaca; }
+
+/* ============================================================
+   LIVE A4 PRESCRIPTION PREVIEW PAD
+   ============================================================ */
+.rx-preview-pane {
+  position: sticky;
+  top: 76px;
+}
+.rx-paper-wrap {
+  background: #cbd5e1;
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.rx-paper {
+  background: #ffffff;
+  color: #0f172a;
+  width: 100%;
+  min-height: 680px;
+  border-radius: 4px;
+  box-shadow: 0 12px 36px rgba(12, 26, 46, 0.18);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.rx-paper-accent {
+  height: 6px;
+  background: linear-gradient(90deg, #0c1a2e 0%, #0d9488 55%, #d4a017 100%);
+}
+.rx-paper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 22px 12px;
+}
+.rx-paper-doc {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.rx-paper-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  object-fit: cover;
+  object-position: top;
+  flex-shrink: 0;
+}
+.rx-paper-doc h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0c1a2e;
+  margin: 0 0 2px;
+}
+.rx-paper-creds {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0d9488;
+  letter-spacing: 0.03em;
+}
+.rx-paper-role {
+  font-size: 10px;
+  color: #475569;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.rx-paper-clinic {
+  text-align: right;
+  font-size: 10px;
+  color: #334155;
+  line-height: 1.5;
+  max-width: 230px;
+}
+.rx-paper-clinic strong {
+  display: block;
+  font-size: 11px;
+  color: #0c1a2e;
+}
+.rx-paper-strip {
+  margin: 0 22px;
+  padding: 6px 14px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(135deg, #0c1a2e, #0f2444);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  border-top: 2.5px solid #0ea5e9;
+}
+.rx-paper-patient {
+  margin: 14px 22px 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 11.5px;
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1fr;
+  gap: 6px 12px;
+}
+.rx-paper-patient div strong {
+  color: #475569;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.rx-paper-vitals {
+  margin: 0 22px 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.06);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  font-size: 10.5px;
+  color: #0c1a2e;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rx-paper-clinical {
+  margin: 0 22px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rx-paper-clinical span strong {
+  color: #0c1a2e;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  margin-right: 5px;
+}
+.rx-paper-body {
+  flex: 1;
+  padding: 6px 22px 14px;
+}
+.rx-symbol {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0d9488;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.rx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin-bottom: 12px;
+}
+.rx-table th {
+  text-align: left;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #475569;
+  padding: 6px 6px;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+.rx-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+.rx-med-note {
+  display: block;
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 2px;
+}
+.rx-paper-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 10px;
+}
+.rx-paper-extras strong {
+  color: #0c1a2e;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* Revisit Banner & Past History Chips */
+.rx-revisit-banner {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(13, 148, 136, 0.1));
+  border: 1.5px solid rgba(14, 165, 233, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #0c1a2e;
+}
+.rx-revisit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.rx-revisit-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rx-mini-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #0ea5e9;
+  background: #fff;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rx-mini-btn:hover { background: #0ea5e9; color: #fff; }
+
+/* Letterhead Mode Switcher */
+.rx-lh-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.rx-lh-toggle {
+  display: inline-flex;
+  background: #e2e8f0;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+.rx-lh-opt {
+  border: none;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+.rx-lh-opt.active {
+  background: #0c1a2e;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(12, 26, 46, 0.2);
+}
+
+/* Manual Pre-Printed Letterhead Spacer */
+.rx-manual-spacer {
+  border-bottom: 1.5px dashed #cbd5e1;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(148, 163, 184, 0.06),
+    rgba(148, 163, 184, 0.06) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.rx-manual-meta {
+  margin: 10px 22px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #334155;
+}
+.rx-past-records-box {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 10.5px;
+  color: #334155;
+}
+.rx-paper-sign {
+  padding: 16px 22px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 10px;
+  color: #64748b;
+}
+.rx-sign-box {
+  text-align: center;
+  min-width: 170px;
+}
+.rx-sign-line {
+  border-top: 1.5px solid #0c1a2e;
+  padding-top: 4px;
+  font-weight: 700;
+  color: #0c1a2e;
+  font-size: 11.5px;
+}
+.rx-paper-footer {
+  background: #f8fafc;
+  border-top: 1.5px solid #e2e8f0;
+  padding: 8px 22px;
+  font-size: 9.5px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ============================================================
+   PRINT STYLES – Clean A4 Prescription Only
+   ============================================================ */
+@media print {
+  @page { size: A4; margin: 8mm; }
+  body.rx-printing {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.rx-printing .sidebar,
+  body.rx-printing .topbar,
+  body.rx-printing .fab-publish,
+  body.rx-printing .toast-container,
+  body.rx-printing .section-head,
+  body.rx-printing .rx-toolbar,
+  body.rx-printing .rx-editor-pane,
+  body.rx-printing .rx-standalone-nav {
+    display: none !important;
+  }
+  body.rx-printing .admin-main,
+  body.rx-printing .admin-wrap,
+  body.rx-printing .admin-section.active,
+  body.rx-printing .rx-workspace,
+  body.rx-printing .rx-preview-pane,
+  body.rx-printing .rx-paper-wrap {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    position: static !important;
+  }
+  body.rx-printing .rx-paper {
+    box-shadow: none !important;
+    border: none !important;
+    min-height: 278mm;
+  }
+  body.rx-printing .rx-manual-spacer {
+    border: none !important;
+    background: transparent !important;
+    color: transparent !important;
+  }
+  body.rx-printing .rx-manual-spacer span {
+    display: none !important;
+  }
+}

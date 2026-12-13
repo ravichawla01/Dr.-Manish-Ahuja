@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel – Dr. Manish Ahuja Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+  <link rel="stylesheet" href="eprescription.css"/>
+</head>
+<body>
+
+<!-- ===== MAIN ADMIN PANEL ===== -->
+<div class="admin-wrap" id="adminPanel" style="display:flex;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="doctor.jpg" alt="Dr. Manish Ahuja" class="sb-logo" style="border-radius:50%;object-position:top;"/>
+      <div class="sb-title">
+        <span class="sb-name">Dr. Manish Ahuja</span>
+        <span class="sb-role">Director – Urology</span>
+      </div>
+      <button class="sb-toggle" onclick="toggleSidebar()" id="sbToggle">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" onclick="showSection('dashboard')" id="nav-dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+
+      <div class="nav-section-label">Content</div>
+      <a class="nav-item" onclick="showSection('hero')" id="nav-hero">
+        <span class="nav-icon">🏠</span> Hero Section
+      </a>
+      <a class="nav-item" onclick="showSection('about')" id="nav-about">
+        <span class="nav-icon">👨‍⚕️</span> About Doctor
+      </a>
+      <a class="nav-item" onclick="showSection('specialities')" id="nav-specialities">
+        <span class="nav-icon">🔬</span> Specialities
+      </a>
+      <a class="nav-item" onclick="showSection('procedures')" id="nav-procedures">
+        <span class="nav-icon">⚕️</span> Procedures
+      </a>
+      <a class="nav-item" onclick="showSection('achievements')" id="nav-achievements">
+        <span class="nav-icon">🏆</span> Achievements
+      </a>
+      <a class="nav-item" onclick="showSection('testimonials')" id="nav-testimonials">
+        <span class="nav-icon">💬</span> Testimonials
+      </a>
+      <a class="nav-item" onclick="showSection('faq')" id="nav-faq">
+        <span class="nav-icon">❓</span> FAQ
+      </a>
+
+      <div class="nav-section-label">Settings</div>
+      <a class="nav-item" onclick="showSection('contact')" id="nav-contact">
+        <span class="nav-icon">📞</span> Contact Info
+      </a>
+      <a class="nav-item" onclick="showSection('images')" id="nav-images">
+        <span class="nav-icon">🖼️</span> Images & Logo
+      </a>
+      <a class="nav-item" onclick="showSection('appointments')" id="nav-appointments">
+        <span class="nav-icon">📋</span> Appointments
+        <span class="nav-badge" id="apptBadge">0</span>
+      </a>
+      <a class="nav-item" onclick="showSection('eprescription')" id="nav-eprescription">
+        <span class="nav-icon">℞</span> E-Prescription
+        <span class="nav-badge" style="background:linear-gradient(135deg,#0ea5e9,#0d9488);color:#fff;">Rx</span>
+      </a>
+      <a class="nav-item" onclick="showSection('password')" id="nav-password">
+        <span class="nav-icon">🔒</span> Change Password
+      </a>
+      <a class="nav-item" onclick="showSection('seo')" id="nav-seo">
+        <span class="nav-icon">🔍</span> SEO Settings
+      </a>
+    </nav>
+
+    <!-- Doctor card pinned above footer -->
+    <div class="sb-doctor-card">
+      <img src="doctor.jpg" alt="Dr. Manish Ahuja" class="sb-doctor-photo"/>
+      <div class="sb-doctor-info">
+        <div class="sb-doctor-name">Dr. Manish Ahuja</div>
+        <div class="sb-doctor-dept">MCh Urology · Robotic Surgeon</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a class="nav-item" href="index.html" target="_blank" onclick="return openLivePreview(event)">
+        <span class="nav-icon">🌐</span> View Website
+      </a>
+      <a class="nav-item logout" onclick="doLogout()">
+        <span class="nav-icon">🚪</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main" id="adminMain">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-status">
+          <span class="status-dot"></span>
+          <span id="saveStatus">All changes saved</span>
+        </div>
+        <button class="topbar-preview" onclick="showSection('eprescription')" style="background:linear-gradient(135deg,#0d9488,#0284c7);" title="Open E-Prescription Software">
+          ℞ E-Prescription
+        </button>
+        <button class="topbar-preview" onclick="downloadDataJS()" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" title="Download site-data.js">
+          💾 Save site-data.js
+        </button>
+        <button class="topbar-preview" onclick="publishToSite()" title="Publish &amp; Preview Website">
+          🚀 Publish to Site
+        </button>
+        <div class="topbar-user">
+          <img src="doctor.jpg" alt="Dr. Manish Ahuja" style="width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #0ea5e9;"/>
+          <span>Dr. Ahuja</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== SECTIONS ======== -->
+
+    <!-- DASHBOARD -->
+    <section class="admin-section active" id="section-dashboard">
+
+      <!-- Hero Greeting Banner -->
+      <div class="dash-hero">
+        <img src="doctor.jpg" alt="Dr. Manish Ahuja" class="dash-hero-photo"/>
+        <div class="dash-hero-info">
+          <h2>Welcome back, Dr. Manish Ahuja 👋</h2>
+          <p>Manage your website content and appointments from this panel.</p>
+          <div class="dash-tag">🏥 Max Superspecialty Hospital, Mohali &nbsp;·&nbsp; Director – Urology</div>
+        </div>
+        <button onclick="publishToSite()" style="margin-left:auto;padding:12px 22px;background:linear-gradient(135deg,#22c55e,#0d9488);color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(34,197,94,0.4);white-space:nowrap;flex-shrink:0;">🚀 Publish to Site</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="dash-stats">
+        <div class="dash-stat-card" style="--accent:#0ea5e9;">
+          <div class="dsc-icon">📋</div>
+          <div class="dsc-num" id="dashAppts">0</div>
+          <div class="dsc-label">Appointments</div>
+        </div>
+        <div class="dash-stat-card" style="--accent:#0d9488;">
+          <div class="dsc-icon">💬</div>
+          <div class="dsc-num" id="dashTestis">0</div>
+          <div class="dsc-label">Testimonials</div>
+        </div>
+        <div class="dash-stat-card" style="--accent:#8b5cf6;">
+          <div class="dsc-icon">🔬</div>
+          <div class="dsc-num" id="dashSpecs">0</div>
+          <div class="dsc-label">Specialities</div>
+        </div>
+        <div class="dash-stat-card" style="--accent:#f59e0b;">
+          <div class="dsc-icon">❓</div>
+          <div class="dsc-num" id="dashFaqs">0</div>
+          <div class="dsc-label">FAQs</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-head"><h3>⚡ Quick Actions</h3></div>
+          <div style="padding:16px 20px;">
+            <div class="quick-actions">
+              <button class="qa-btn" onclick="showSection('hero')">✏️ Edit Hero</button>
+              <button class="qa-btn" onclick="showSection('about')">👨‍⚕️ About Doctor</button>
+              <button class="qa-btn" onclick="showSection('contact')">📞 Contact Info</button>
+              <button class="qa-btn" onclick="showSection('testimonials')">💬 Testimonials</button>
+              <button class="qa-btn" onclick="showSection('appointments')">📋 Appointments</button>
+              <button class="qa-btn" onclick="showSection('eprescription')" style="background:linear-gradient(135deg,#0ea5e9,#0d9488);color:#fff;border:none;font-weight:700;">℞ E-Prescription</button>
+              <button class="qa-btn" onclick="showSection('images')">🖼️ Logo &amp; Photo</button>
+              <button class="qa-btn" onclick="repairAndResetData()" style="background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:none;font-weight:700;">🔧 Repair Data</button>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-head"><h3>📅 Recent Appointments</h3></div>
+          <div id="dashRecentAppts" style="padding:4px 8px;">
+            <div class="empty-state">No appointments yet</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO SECTION -->
+    <section class="admin-section" id="section-hero">
+      <div class="section-head">
+        <h1>Hero Section</h1>
+        <p>Edit the main landing section of the website</p>
+      </div>
+      <div class="editor-grid">
+        <div class="editor-card">
+          <div class="ec-head">Main Headline</div>
+          <div class="form-group">
+            <label>Line 1</label>
+            <input type="text" id="heroLine1" placeholder="Advanced Urology &"/>
+          </div>
+          <div class="form-group">
+            <label>Gradient Text (Line 2)</label>
+            <input type="text" id="heroLine2" placeholder="Robotic Surgery"/>
+          </div>
+          <div class="form-group">
+            <label>Line 3</label>
+            <input type="text" id="heroLine3" placeholder="in Mohali"/>
+          </div>
+          <div class="form-group">
+            <label>Subtitle / Description</label>
+            <textarea id="heroSubtitle" rows="3" placeholder="Bringing world-class minimally invasive..."></textarea>
+          </div>
+          <button class="save-btn" onclick="saveHero()">💾 Save Hero Content</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">Statistics Counter</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Years Experience</label>
+              <input type="number" id="statYears" placeholder="15"/>
+            </div>
+            <div class="form-group">
+              <label>Surgeries Done</label>
+              <input type="number" id="statSurgeries" placeholder="5000"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Google Reviews</label>
+              <input type="number" id="statReviews" placeholder="300"/>
+            </div>
+            <div class="form-group">
+              <label>Robotic Label</label>
+              <input type="text" id="statRoboticLabel" placeholder="Da Vinci"/>
+            </div>
+          </div>
+          <div class="ec-head" style="margin-top:16px;">Badge & CTA Buttons</div>
+          <div class="form-group">
+            <label>Top Badge Text</label>
+            <input type="text" id="heroBadge" placeholder="Now Accepting New Patients · Same-day Response"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Book Button Text</label>
+              <input type="text" id="heroBtn1" placeholder="Book Consultation"/>
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Button Text</label>
+              <input type="text" id="heroBtn2" placeholder="WhatsApp Dr. Ahuja"/>
+            </div>
+          </div>
+          <button class="save-btn" onclick="saveHero()">💾 Save Stats & Buttons</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="admin-section" id="section-about">
+      <div class="section-head">
+        <h1>About Doctor</h1>
+        <p>Edit the doctor's bio and qualification details</p>
+      </div>
+      <div class="editor-grid">
+        <div class="editor-card">
+          <div class="ec-head">Doctor Profile</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Doctor Name</label>
+              <input type="text" id="doctorName" placeholder="Dr. Manish Ahuja"/>
+            </div>
+            <div class="form-group">
+              <label>Years Experience Badge</label>
+              <input type="text" id="doctorYears" placeholder="15+"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Introduction Paragraph</label>
+            <textarea id="aboutIntro" rows="4" placeholder="Senior Consultant Urology..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>About Description Paragraph</label>
+            <textarea id="aboutDesc" rows="4" placeholder="With over 15 years of surgical experience..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Hospital Name</label>
+            <input type="text" id="hospitalName" placeholder="Max Superspecialty Hospital, Mohali"/>
+          </div>
+          <button class="save-btn" onclick="saveAbout()">💾 Save About Content</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">Qualifications</div>
+          <div id="qualsList"></div>
+          <button class="add-btn" onclick="addQual()">➕ Add Qualification</button>
+          <button class="save-btn" onclick="saveAbout()" style="margin-top:12px;">💾 Save Qualifications</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALITIES -->
+    <section class="admin-section" id="section-specialities">
+      <div class="section-head">
+        <h1>Specialities</h1>
+        <p>Manage speciality cards shown on the website</p>
+        <button class="add-btn" onclick="addSpeciality()">➕ Add New Speciality</button>
+      </div>
+      <div class="items-grid" id="specsList"></div>
+    </section>
+
+    <!-- PROCEDURES -->
+    <section class="admin-section" id="section-procedures">
+      <div class="section-head">
+        <h1>Procedures & Treatments</h1>
+        <p>Manage procedures shown in the procedures section</p>
+        <button class="add-btn" onclick="addProcedure()">➕ Add Procedure</button>
+      </div>
+      <div class="items-grid" id="procsList"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="admin-section" id="section-achievements">
+      <div class="section-head">
+        <h1>Achievements & Milestones</h1>
+        <p>Add, edit or remove achievement cards</p>
+        <button class="add-btn" onclick="addAchievement()">➕ Add Achievement</button>
+      </div>
+      <div class="items-grid" id="achsList"></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="admin-section" id="section-testimonials">
+      <div class="section-head">
+        <h1>Patient Testimonials</h1>
+        <p>Manage patient reviews and testimonials</p>
+        <button class="add-btn" onclick="addTestimonial()">➕ Add Testimonial</button>
+      </div>
+      <div class="items-grid" id="testisList"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="admin-section" id="section-faq">
+      <div class="section-head">
+        <h1>Frequently Asked Questions</h1>
+        <p>Manage FAQ items shown on the website</p>
+        <button class="add-btn" onclick="addFAQ()">➕ Add FAQ</button>
+      </div>
+      <div class="items-list" id="faqList"></div>
+    </section>
+
+    <!-- CONTACT INFO -->
+    <section class="admin-section" id="section-contact">
+      <div class="section-head">
+        <h1>Contact Information</h1>
+        <p>Update all contact details shown on the website</p>
+      </div>
+      <div class="editor-grid">
+        <div class="editor-card">
+          <div class="ec-head">📍 Address & Location</div>
+          <div class="form-group">
+            <label>Hospital Name</label>
+            <input type="text" id="contactHospital" placeholder="Max Superspecialty Hospital, Mohali"/>
+          </div>
+          <div class="form-group">
+            <label>Address Line 1</label>
+            <input type="text" id="contactAddr1" placeholder="Chandigarh Rd, near Civil Hospital, Phase 6"/>
+          </div>
+          <div class="form-group">
+            <label>Address Line 2</label>
+            <input type="text" id="contactAddr2" placeholder="Sahibzada Ajit Singh Nagar (Mohali) – 160055"/>
+          </div>
+          <div class="form-group">
+            <label>State / Country</label>
+            <input type="text" id="contactState" placeholder="Punjab, India"/>
+          </div>
+          <div class="ec-head" style="margin-top:16px;">🩺 Second Clinic Address</div>
+          <div class="form-group">
+            <label>Clinic Name</label>
+            <input type="text" id="clinic2Name" placeholder="Ahuja Diagnostic Centre & Kidney Care Clinic"/>
+          </div>
+          <div class="form-group">
+            <label>Clinic Full Address</label>
+            <textarea id="clinic2Addr" rows="2" placeholder="SCO 9, Opposite Gulmohar Complex, NH21 (Near Auston Gym), Desumajra, Sector 123, Kharar, Punjab 140301"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Clinic Mobile No.</label>
+            <input type="text" id="clinic2Phone" placeholder="9056177788"/>
+          </div>
+          <div class="ec-head" style="margin-top:16px;">🕐 OPD Timings</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Days</label>
+              <input type="text" id="opdDays" placeholder="Mon – Sat"/>
+            </div>
+            <div class="form-group">
+              <label>Hours</label>
+              <input type="text" id="opdHours" placeholder="9:00 AM – 5:00 PM"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Emergency Note</label>
+            <input type="text" id="emergency" placeholder="Emergency: 24×7 Available"/>
+          </div>
+          <button class="save-btn" onclick="saveContact()">💾 Save Address & Timings</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">📞 Phone & Digital</div>
+          <div class="form-group">
+            <label>Primary Phone</label>
+            <input type="text" id="contactPhone1" placeholder="01725212000"/>
+          </div>
+          <div class="form-group">
+            <label>Mobile / WhatsApp</label>
+            <input type="text" id="contactPhone2" placeholder="+91 78149 59215"/>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Number (with country code, no +)</label>
+            <input type="text" id="contactWA" placeholder="917814959215"/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="contactEmail" placeholder="contact@drmanishahuja.com"/>
+          </div>
+          <div class="form-group">
+            <label>Website URL</label>
+            <input type="text" id="contactWebsite" placeholder="www.drmanishahuja.com"/>
+          </div>
+          <div class="ec-head" style="margin-top:16px;">🔗 Social Media Links</div>
+          <div class="form-group">
+            <label>Facebook URL</label>
+            <input type="text" id="socialFB" placeholder="https://facebook.com/..."/>
+          </div>
+          <div class="form-group">
+            <label>YouTube URL</label>
+            <input type="text" id="socialYT" placeholder="https://youtube.com/..."/>
+          </div>
+          <button class="save-btn" onclick="saveContact()">💾 Save Contact Info</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGES & LOGO -->
+    <section class="admin-section" id="section-images">
+      <div class="section-head">
+        <h1>Images & Logo</h1>
+        <p>Upload or change the doctor photo and logo</p>
+      </div>
+      <div class="editor-grid">
+        <div class="editor-card">
+          <div class="ec-head">🖼️ Doctor Photo</div>
+          <div class="img-preview-wrap">
+            <img id="doctorPhotoPreview" src="doctor.jpg" alt="Doctor Photo" class="img-preview"/>
+          </div>
+          <div class="upload-area" id="doctorUploadArea" onclick="document.getElementById('doctorPhotoInput').click()">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Click to upload new doctor photo</div>
+            <div class="upload-sub">PNG, JPG – Recommended: square, min 400×400px</div>
+          </div>
+          <input type="file" id="doctorPhotoInput" accept="image/*" style="display:none" onchange="handleImgUpload('doctor')"/>
+          <button class="save-btn" onclick="saveDoctorPhoto()">💾 Apply Doctor Photo</button>
+          <button class="reset-btn" onclick="resetImage('doctor')" style="margin-top:8px;">↺ Reset Photo</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">🏅 Website Logo</div>
+          <div class="img-preview-wrap logo-preview-wrap">
+            <img id="logoPreview" src="logo_final.png" alt="Logo" class="logo-preview"/>
+          </div>
+          <div class="upload-area" id="logoUploadArea" onclick="document.getElementById('logoInput').click()">
+            <div class="upload-icon">🎨</div>
+            <div class="upload-text">Click to upload new logo</div>
+            <div class="upload-sub">PNG with transparent background recommended</div>
+          </div>
+          <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="handleImgUpload('logo')"/>
+          <button class="save-btn" onclick="saveLogo()">💾 Apply Logo</button>
+          <button class="reset-btn" onclick="resetImage('logo')" style="margin-top:8px;">↺ Reset Logo</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">🤖 Da Vinci Robot Image</div>
+          <div class="img-preview-wrap">
+            <img id="davinciPreview" src="davinci.jpg" alt="Da Vinci" class="img-preview"/>
+          </div>
+          <div class="upload-area" onclick="document.getElementById('davinciInput').click()">
+            <div class="upload-icon">🤖</div>
+            <div class="upload-text">Click to upload new robotic surgery image</div>
+            <div class="upload-sub">JPG or PNG recommended</div>
+          </div>
+          <input type="file" id="davinciInput" accept="image/*" style="display:none" onchange="handleImgUpload('davinci')"/>
+          <button class="save-btn" onclick="saveDaVinci()">💾 Apply Robot Image</button>
+          <button class="reset-btn" onclick="resetImage('davinci')" style="margin-top:8px;">↺ Reset Robot Image</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">🎨 Brand Colors</div>
+          <div class="color-list">
+            <div class="color-row">
+              <label>Primary Blue</label>
+              <input type="color" id="colorPrimary" value="#0ea5e9" onchange="previewColor()"/>
+              <span class="color-val" id="colorPrimaryVal">#0ea5e9</span>
+            </div>
+            <div class="color-row">
+              <label>Teal / Accent</label>
+              <input type="color" id="colorTeal" value="#0d9488" onchange="previewColor()"/>
+              <span class="color-val" id="colorTealVal">#0d9488</span>
+            </div>
+            <div class="color-row">
+              <label>Navy / Dark</label>
+              <input type="color" id="colorNavy" value="#0c1a2e" onchange="previewColor()"/>
+              <span class="color-val" id="colorNavyVal">#0c1a2e</span>
+            </div>
+          </div>
+          <button class="save-btn" onclick="saveColors()">💾 Apply Brand Colors</button>
+          <button class="reset-btn" onclick="resetColors()" style="margin-top:8px;">↺ Reset to Default</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENTS -->
+    <section class="admin-section" id="section-appointments">
+      <div class="section-head">
+        <h1>Appointment Requests</h1>
+        <p>View, add, and manage patient appointment requests</p>
+        <button class="add-btn" onclick="addAppointmentModal()">➕ Add Appointment</button>
+        <button class="add-btn" onclick="refreshAppointments()" style="margin-left:8px;">🔄 Refresh</button>
+        <button class="add-btn" onclick="exportCSV()" style="margin-left:8px;">📥 Export CSV</button>
+        <button class="reset-btn" onclick="clearAppointments()" style="margin-left:8px;">🗑️ Clear All</button>
+      </div>
+      <div id="apptTableWrap">
+        <div class="empty-state" id="apptEmpty">No appointment requests yet. They will appear here when patients fill the contact form.</div>
+        <table class="appt-table" id="apptTable" style="display:none;">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Phone</th>
+              <th>Concern &amp; Notes</th>
+              <th>Type</th>
+              <th>City</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="apptTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHANGE PASSWORD -->
+    <section class="admin-section" id="section-password">
+      <div class="section-head">
+        <h1>Change Password</h1>
+        <p>Update your admin panel login credentials</p>
+      </div>
+      <div class="editor-card" style="max-width:480px;">
+        <div class="ec-head">🔒 Security Settings</div>
+        <div class="form-group">
+          <label>Current Password</label>
+          <input type="password" id="currPass" placeholder="Enter current password"/>
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" id="newPass" placeholder="Enter new password"/>
+        </div>
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <input type="password" id="confirmPass" placeholder="Confirm new password"/>
+        </div>
+        <div class="form-group">
+          <label>New Username (optional)</label>
+          <input type="text" id="newUser" placeholder="Leave blank to keep current"/>
+        </div>
+        <button class="save-btn" onclick="changePassword()">🔒 Update Credentials</button>
+      </div>
+    </section>
+
+    <!-- SEO SETTINGS -->
+    <section class="admin-section" id="section-seo">
+      <div class="section-head">
+        <h1>SEO Settings</h1>
+        <p>Optimize your website for search engines and social sharing</p>
+      </div>
+      <div class="editor-grid">
+        <div class="editor-card">
+          <div class="ec-head">🔍 Search Engine Optimization</div>
+          <div class="form-group"><label>Page Title (shown in browser tab)</label><input type="text" id="seoTitle" placeholder="Dr. Manish Ahuja – Urologist Mohali"/></div>
+          <div class="form-group"><label>Meta Description (shown in Google results)</label><textarea id="seoDesc" rows="3" placeholder="Senior Consultant Urology & Robotic Surgery at Max Superspecialty Hospital, Mohali..."></textarea></div>
+          <div class="form-group"><label>Keywords (comma-separated)</label><input type="text" id="seoKeywords" placeholder="urologist mohali, robotic surgery, kidney stone treatment"/></div>
+          <button class="save-btn" onclick="saveSEO()">💾 Save SEO Settings</button>
+        </div>
+        <div class="editor-card">
+          <div class="ec-head">📱 Social Media Preview (OG Tags)</div>
+          <div class="form-group"><label>Social Share Title</label><input type="text" id="seoOGTitle" placeholder="Dr. Manish Ahuja | MCh Urology & Robotic Surgery"/></div>
+          <div class="form-group"><label>Social Share Description</label><textarea id="seoOGDesc" rows="3" placeholder="Expert urologist at Max Superspecialty Hospital, Mohali..."></textarea></div>
+          <div class="form-group"><label>Canonical URL</label><input type="text" id="seoCanonical" placeholder="https://www.drmanishahuja.com"/></div>
+          <div style="background:var(--bg);border-radius:10px;padding:16px;margin-top:8px;">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Google Preview</div>
+            <div style="font-size:18px;color:#1a0dab;font-weight:400;" id="seoPreviewTitle">Dr. Manish Ahuja – Urologist Mohali</div>
+            <div style="font-size:13px;color:#006621;margin:2px 0;">www.drmanishahuja.com</div>
+            <div style="font-size:13px;color:#545454;" id="seoPreviewDesc">Senior Consultant Urology & Robotic Surgery at Max Superspecialty Hospital, Mohali...</div>
+          </div>
+          <button class="save-btn" onclick="saveSEO()" style="margin-top:14px;">💾 Save OG Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-PRESCRIPTION SOFTWARE -->
+    <section class="admin-section" id="section-eprescription">
+      <div id="rxAdminMount"></div>
+    </section>
+
+  </main><!-- end admin-main -->
+</div><!-- end admin-wrap -->
+
+<button class="fab-publish" id="fabPublish" onclick="publishToSite()" style="display:none;">🚀 Publish to Site</button>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-head">
+    <h3 id="modalTitle">Edit Item</h3>
+    <button onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+  <div class="modal-foot">
+    <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    <button class="btn-save" id="modalSaveBtn" onclick="modalSave()">Save Changes</button>
+  </div>
+</div>
+<script src="site-data.js"></script>
+<script src="eprescription.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

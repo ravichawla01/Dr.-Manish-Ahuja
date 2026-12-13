@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Manish Ahuja – Official Letterhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== PRINT + SCREEN STYLES ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0c1a2e;
+      --teal:  #0d9488;
+      --gold:  #b8860b;
+      --gold-light: #d4a017;
+      --sky:   #0ea5e9;
+      --gray:  #64748b;
+      --light: #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e8edf2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      min-height: 100vh;
+      gap: 32px;
+    }
+
+    /* Print button (screen only) */
+    .print-btn {
+      background: linear-gradient(135deg, #0ea5e9, #0d9488);
+      color: white;
+      border: none;
+      padding: 12px 36px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(14,165,233,0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .print-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(14,165,233,0.55); }
+
+    /* A4 Paper */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+    .lh-header {
+      padding: 0;
+      position: relative;
+      background: white;
+      border-bottom: none;
+    }
+
+    /* Gold top accent bar */
+    .top-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 50%, var(--gold-light) 100%);
+    }
+
+    .header-body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 28px 36px 20px;
+      gap: 20px;
+    }
+
+    /* Left: logo + name */
+    .header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .logo-img-wrap {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(12,26,46,0.2);
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Fallback SVG logo (always shows beautifully) */
+    .logo-svg-fallback {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+
+    .doctor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+    .doctor-creds {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+    .doctor-role {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .doctor-hospital {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fortis-dot {
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Right: contact info */
+    .header-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .contact-block {
+      font-size: 11px;
+      color: var(--gray);
+      line-height: 2;
+    }
+    .contact-block .ci-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .contact-block .ci-icon { color: var(--teal); font-size: 12px; }
+    .contact-block a { color: var(--navy); font-weight: 500; text-decoration: none; }
+
+    /* Divider */
+    .lh-divider {
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 40%, var(--sky) 70%, var(--gold-light) 100%);
+      margin: 0 36px;
+      border-radius: 2px;
+    }
+
+    /* Sub-header strip */
+    .lh-sub-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2444 100%);
+      margin: 0 36px;
+      border-radius: 0 0 10px 10px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sub-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-badge {
+      padding: 3px 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+    }
+    .sub-badge.highlight { background: rgba(14,165,233,0.3); border-color: rgba(14,165,233,0.5); color: #7dd3fc; }
+    .reg-no {
+      font-size: 9.5px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+    }
+
+    /* ===== BODY AREA ===== */
+    .lh-body {
+      flex: 1;
+      padding: 28px 36px;
+    }
+
+    /* Date & Ref row */
+    .date-ref-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 11.5px;
+      color: var(--gray);
+    }
+    .date-box label { font-weight: 700; color: var(--navy); margin-right: 6px; text-transform: uppercase; font-size: 10px; letter-spacing: 0.07em; }
+    .date-line {
+      display: inline-block;
+      width: 120px;
+      border-bottom: 1px solid #cbd5e1;
+      vertical-align: bottom;
+      margin-bottom: 2px;
+    }
+
+    /* Patient To/From */
+    .to-block {
+      margin-bottom: 20px;
+    }
+    .to-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .to-line {
+      border-bottom: 1px solid #e2e8f0;
+      height: 22px;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    /* Content area ruled lines */
+    .ruled-area {
+      min-height: 120mm;
+    }
+    .ruled-line {
+      border-bottom: 1px solid #f1f5f9;
+      height: 24px;
+      width: 100%;
+    }
+
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 800;
+      color: rgba(14, 165, 233, 0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      letter-spacing: -2px;
+    }
+
+    /* Signature area */
+    .signature-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 32px;
+      padding-top: 16px;
+    }
+    .sig-box {
+      text-align: center;
+      width: 200px;
+    }
+    .sig-line {
+      border-top: 1.5px solid var(--navy);
+      margin-bottom: 6px;
+      margin-top: 44px;
+    }
+    .sig-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .sig-title {
+      font-size: 10px;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    .lh-footer {
+      margin-top: auto;
+      padding: 0 36px 0;
+    }
+    .footer-divider {
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--sky), var(--gold-light));
+      border-radius: 1px;
+      margin-bottom: 10px;
+    }
+    .footer-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+    }
+    .footer-left {
+      font-size: 9.5px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    .footer-left strong { color: var(--navy); display: block; font-size: 11px; margin-bottom: 2px; }
+    .footer-center {
+      text-align: center;
+    }
+    .footer-center .fc-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #0a7a71);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 4px;
+    }
+    .footer-center .fc-text {
+      font-size: 9px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .footer-right {
+      font-size: 9.5px;
+      color: var(--gray);
+      text-align: right;
+      line-height: 1.7;
+    }
+    .footer-right strong { color: var(--navy); }
+    .bottom-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 50%, var(--gold-light) 100%);
+    }
+
+    /* ========== PRINT STYLES ========== */
+    @media print {
+      body { background: none; padding: 0; }
+      .print-btn { display: none; }
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        min-height: 297mm;
+      }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print Button -->
+  <button class="print-btn" onclick="window.print()">
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+    🖨️ Print Letterhead (A4)
+  </button>
+
+  <!-- A4 LETTERHEAD PAGE -->
+  <div class="page" id="letterhead-page">
+
+    <!-- Watermark -->
+    <div class="watermark">Dr. Manish Ahuja</div>
+
+    <!-- TOP ACCENT BAR -->
+    <div class="top-accent"></div>
+
+    <!-- HEADER BODY -->
+    <div class="lh-header">
+      <div class="header-body">
+
+        <!-- LEFT: Logo + Name -->
+        <div class="header-left">
+          <!-- Circular Badge Logo -->
+          <img src="logo_final.png" alt="Dr. Manish Ahuja – Urology & Robotic Surgery" class="logo-svg-fallback" style="object-fit:contain;" />
+          <div>
+            <div class="doctor-name">Dr. Manish Ahuja</div>
+            <div class="doctor-creds">MBBS &nbsp;·&nbsp; MS (Surgery) &nbsp;·&nbsp; MCh (Urology)</div>
+            <div class="doctor-role">
+              Senior Consultant Urology &amp; Robotic Surgery<br/>
+              Da Vinci Robotic Surgery Expert
+            </div>
+            <div class="doctor-hospital">
+              <span class="fortis-dot"></span>
+              Max Hospital, Mohali (Punjab)
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Contact -->
+        <div class="header-right">
+          <div class="contact-block">
+            <div class="ci-row"><span class="ci-icon">📞</span> <a href="tel:01725212000">0172-5212000</a></div>
+            <div class="ci-row"><span class="ci-icon">📱</span> <a href="https://wa.me/917814959215">+91 78149 59215</a></div>
+            <div class="ci-row"><span class="ci-icon">✉️</span> <a href="mailto:contact@drmanishahuja.com">contact@drmanishahuja.com</a></div>
+            <div class="ci-row"><span class="ci-icon">🌐</span> <a href="#">www.drmanishahuja.com</a></div>
+            <div class="ci-row" style="margin-top:4px; font-size:10px; color:#94a3b8;">
+              Chandigarh Rd, near Civil Hospital, Phase 6,<br/>SAS Nagar, Mohali – 160055, Punjab
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gradient divider -->
+      <div class="lh-divider"></div>
+
+      <!-- Sub-header dark strip -->
+      <div class="lh-sub-header">
+        <div class="sub-badges">
+          <span class="sub-badge highlight">MCh Urology</span>
+          <span class="sub-badge highlight">Robotic Surgery</span>
+          <span class="sub-badge">Kidney Cancer</span>
+          <span class="sub-badge">Prostate Surgery</span>
+          <span class="sub-badge">Stone Disease</span>
+          <span class="sub-badge">Bladder Cancer</span>
+          <span class="sub-badge">Male Urology</span>
+        </div>
+        <div class="reg-no">OPD: Mon–Sat · 9AM–5PM &nbsp;|&nbsp; Emergency: 24×7</div>
+      </div>
+    </div>
+
+    <!-- ===== BODY ===== -->
+    <div class="lh-body">
+      <!-- Date / Ref -->
+      <div class="date-ref-row">
+        <div class="date-box">
+          <label>Date:</label>
+          <span class="date-line">&nbsp;</span>
+        </div>
+        <div class="date-box">
+          <label>Patient ID:</label>
+          <span class="date-line">&nbsp;</span>
+        </div>
+        <div class="date-box">
+          <label>Ref. No:</label>
+          <span class="date-line">&nbsp;</span>
+        </div>
+      </div>
+
+      <!-- To block -->
+      <div class="to-block">
+        <div class="to-label">Patient Name</div>
+        <div class="to-line"></div>
+        <div style="display:flex; gap:24px;">
+          <div style="flex:1;">
+            <div class="to-label">Age / Gender</div>
+            <div class="to-line"></div>
+          </div>
+          <div style="flex:1;">
+            <div class="to-label">Contact Number</div>
+            <div class="to-line"></div>
+          </div>
+          <div style="flex:2;">
+            <div class="to-label">Address</div>
+            <div class="to-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnosis & Notes (ruled lines) -->
+      <div style="margin-bottom:12px;">
+        <div class="to-label" style="margin-bottom:6px;">Clinical Notes / Prescription</div>
+        <div class="ruled-area">
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+          <div class="ruled-line"></div><div class="ruled-line"></div>
+        </div>
+      </div>
+
+      <!-- Follow up -->
+      <div style="display:flex; gap:24px; margin-top:12px;">
+        <div style="flex:1;">
+          <div class="to-label">Next Review / Follow-Up</div>
+          <div class="to-line"></div>
+        </div>
+        <div style="flex:2;">
+          <div class="to-label">Investigations Advised</div>
+          <div class="to-line"></div>
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="signature-section">
+        <div class="sig-box">
+          <div class="sig-line"></div>
+          <div class="sig-name">Dr. Manish Ahuja</div>
+          <div class="sig-title">MCh (Urology) | Senior Consultant</div>
+          <div class="sig-title">Max Hospital, Mohali</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="lh-footer">
+      <div class="footer-divider"></div>
+      <div class="footer-body">
+        <div class="footer-left">
+          <strong>🏥 Max Superspecialty Hospital, Mohali</strong>
+          Chandigarh Rd, near Civil Hospital, Phase 6<br/>
+          SAS Nagar, Mohali – 160055, Punjab
+        </div>
+        <div class="footer-center">
+          <div class="fc-logo">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10 Q10 3 16 10 Q10 17 4 10Z" fill="rgba(255,255,255,0.9)"/>
+              <circle cx="10" cy="10" r="3" fill="rgba(255,255,255,0.5)"/>
+            </svg>
+          </div>
+          <div class="fc-text">drmanishahuja.com</div>
+        </div>
+        <div class="footer-right">
+          <strong>OPD Timings</strong>
+          Mon – Sat: 9:00 AM – 5:00 PM<br/>
+          Emergency: Available 24 × 7<br/>
+          📞 0172-5212000 | 📱 7814959215
+        </div>
+      </div>
+    </div>
+    <div class="bottom-accent"></div>
+
+  </div><!-- end .page -->
+
+  <!-- Logo showcase section (screen only, not printed) -->
+  <div class="print-btn" style="background:none; color:#334155; box-shadow:none; font-size:12px; pointer-events:none; padding:4px;">
+    ☝️ Scroll up and click "Print Letterhead" to save as PDF / print on A4
+  </div>
+
+</body>
+</html>
