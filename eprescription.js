@@ -250,6 +250,8 @@
     const about = (data && data.about) || fileData.about || {};
     let c2Name = c.clinic2Name || defC.clinic2Name || CLINIC2_DEFAULT_NAME;
     if (c2Name === 'Ahuja Diagnostic Centre') c2Name = CLINIC2_DEFAULT_NAME;
+    let c2Addr = c.clinic2Addr || defC.clinic2Addr || 'SCO 9, Opposite Gulmohar Complex, NH21 (Near Auston Gym), Desumajra, Sector 126, Kharar, Punjab 140301';
+    if (c2Addr.includes('Sector 123')) c2Addr = c2Addr.replace(/Sector 123/g, 'Sector 126');
     return {
       doctorName: about.doctorName || 'Dr. Manish Ahuja',
       doctorCreds: 'MBBS, MS, MCh',
@@ -260,7 +262,7 @@
       maxPhone: c.phone1 || defC.phone1 || '0172-5212000',
       maxWa: c.phone2 || defC.phone2 || '+91 78149 59215',
       clinic2Name: c2Name,
-      clinic2Addr: c.clinic2Addr || defC.clinic2Addr || 'SCO 9, Opposite Gulmohar Complex, NH21 (Near Auston Gym), Desumajra, Sector 123, Kharar, Punjab 140301',
+      clinic2Addr: c2Addr,
       clinic2Phone: c.clinic2Phone || defC.clinic2Phone || '9056177788',
       email: c.email || defC.email || 'contact@drmanishahuja.com'
     };

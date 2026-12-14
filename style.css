@@ -579,6 +579,14 @@ input, textarea, select { font-family: inherit; }
   background: linear-gradient(135deg, rgba(14,165,233,0.05), transparent);
   pointer-events: none;
 }
+.hero-location-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+}
 .fortis-badge,
 .hospital-badge {
   display: flex;
@@ -590,9 +598,15 @@ input, textarea, select { font-family: inherit; }
   padding: 10px 20px;
   backdrop-filter: blur(12px);
   width: fit-content;
+  max-width: 100%;
 }
-.fortis-name, .hospital-name { font-size: 14px; font-weight: 700; color: white; }
-.fortis-loc, .hospital-loc { font-size: 12px; color: rgba(255,255,255,0.6); }
+.fortis-badge.clinic-badge {
+  border-radius: 18px;
+  width: 100%;
+  padding: 12px 18px;
+}
+.fortis-name, .hospital-name { font-size: 14px; font-weight: 700; color: white; line-height: 1.3; }
+.fortis-loc, .hospital-loc { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.45; margin-top: 2px; }
 
 /* Hero Scroll Hint */
 .hero-scroll-hint {
@@ -1055,6 +1069,9 @@ input, textarea, select { font-family: inherit; }
 .robotic-badge { background: rgba(139,92,246,0.1); color: var(--purple); border: 1px solid rgba(139,92,246,0.2); }
 .lap-badge { background: rgba(14,165,233,0.1); color: var(--primary); border: 1px solid rgba(14,165,233,0.2); }
 .endo-badge { background: rgba(13,148,136,0.1); color: var(--teal); border: 1px solid rgba(13,148,136,0.2); }
+.micro-badge { background: rgba(245,158,11,0.12); color: #b45309; border: 1px solid rgba(245,158,11,0.25); }
+.usg-badge { background: rgba(2,132,199,0.12); color: #0369a1; border: 1px solid rgba(2,132,199,0.25); }
+.adv-badge { background: rgba(225,29,72,0.1); color: #be123c; border: 1px solid rgba(225,29,72,0.25); }
 .proc-card h4 {
   font-size: 15px;
   font-weight: 700;
@@ -1311,12 +1328,38 @@ input, textarea, select { font-family: inherit; }
 }
 .appt-highlight-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   padding: 12px 14px;
   background: var(--gray-50);
   border: 1px solid var(--gray-100);
   border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.appt-highlight-link:hover {
+  border-color: var(--primary);
+  background: rgba(14, 165, 233, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.12);
+}
+.appt-hl-body {
+  flex: 1;
+  min-width: 0;
+}
+.appt-hl-cta {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: rgba(14, 165, 233, 0.12);
+  padding: 5px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+.appt-highlight-link:hover .appt-hl-cta {
+  background: var(--primary);
+  color: white;
 }
 .appt-hl-icon {
   font-size: 20px;
@@ -1335,14 +1378,30 @@ input, textarea, select { font-family: inherit; }
   color: var(--gray-600);
   margin-top: 2px;
 }
+.appt-highlight-item .appt-hl-cta {
+  margin-top: 0;
+  color: var(--primary-dark);
+}
+.appt-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 .appt-calendar-btn {
   width: 100%;
   justify-content: center;
-  padding: 16px 24px;
-  font-size: 16px;
+  padding: 15px 24px;
+  font-size: 15.5px;
   font-weight: 700;
   border-radius: var(--radius-md);
   box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32);
+}
+.appt-clinic-btn {
+  background: linear-gradient(135deg, var(--teal), #0f766e);
+  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.28);
+}
+.appt-clinic-btn:hover {
+  box-shadow: 0 12px 30px rgba(13, 148, 136, 0.4);
 }
 .appt-alt-actions {
   display: grid;
@@ -1528,20 +1587,58 @@ input, textarea, select { font-family: inherit; }
 .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
 .footer-disclaimer { font-size: 12px !important; font-style: italic; }
 
-/* ===== FLOATING WHATSAPP ===== */
-.floating-whatsapp {
+/* ===== FLOATING SOCIAL & WHATSAPP DOCK ===== */
+.floating-social-stack {
   position: fixed;
   bottom: 28px;
   right: 28px;
-  width: 60px;
-  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 900;
+}
+.floating-social-btn {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.floating-social-btn:hover {
+  transform: scale(1.12);
+}
+.floating-social-btn:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+.floating-yt {
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.38);
+}
+.floating-yt:hover { box-shadow: 0 10px 28px rgba(255, 0, 0, 0.55); }
+.floating-ig {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 6px 20px rgba(220, 39, 67, 0.38);
+}
+.floating-ig:hover { box-shadow: 0 10px 28px rgba(220, 39, 67, 0.55); }
+.floating-fb {
+  background: linear-gradient(135deg, #1877f2, #0d5bd9);
+  box-shadow: 0 6px 20px rgba(24, 119, 242, 0.38);
+}
+.floating-fb:hover { box-shadow: 0 10px 28px rgba(24, 119, 242, 0.55); }
+
+.floating-whatsapp {
+  position: relative;
+  width: 58px;
+  height: 58px;
   background: linear-gradient(135deg, #25d366, #128c7e);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 24px rgba(37,211,102,0.5);
-  z-index: 900;
   transition: var(--transition);
   animation: floatBounce 3s ease-in-out infinite;
 }
@@ -1622,6 +1719,10 @@ input, textarea, select { font-family: inherit; }
 }
 
 @media (max-width: 768px) {
+  .floating-social-stack { right: 16px; bottom: 20px; gap: 10px; }
+  .floating-social-btn { width: 44px; height: 44px; }
+  .floating-whatsapp { width: 50px; height: 50px; }
+  .wa-tooltip { right: 58px; }
   .top-bar { display: none; }
   .nav-links { display: none; position: fixed; top: 72px; left: 0; right: 0; background: white; flex-direction: column; padding: 16px; box-shadow: var(--shadow-lg); border-top: 1px solid var(--gray-100); }
   .nav-links.open { display: flex; }

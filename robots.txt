@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /eprescription.html
+Disallow: /letterhead.html
+Disallow: /logo_showcase.html
+
+Sitemap: https://www.drmanishahuja.com/sitemap.xml

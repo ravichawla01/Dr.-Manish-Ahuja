@@ -6,15 +6,15 @@
 
 // ===== DEFAULT DATA =====
 const DEFAULTS = {
-  _updatedAt: 1797217000000,
+  _updatedAt: 1797268500000,
   credentials: { user: 'admin', pass: 'admin123' },
   seo: {
-    title: 'Dr. Manish Ahuja | Director – Urology & Robotic Surgeon | Max Superspecialty Hospital Mohali',
-    desc: 'Dr. Manish Ahuja – MBBS, MS, MCh | Director – Urology at Max Superspecialty Hospital Mohali. Senior Urologist, Laser and Robotic Surgeon & Andrologist with 21+ years experience in robotic prostatectomy, kidney cancer surgery, stone disease & andrology.',
-    keywords: 'Dr Manish Ahuja, Urologist Mohali, Director Urology, Robotic Surgery Mohali, Max Superspecialty Hospital Mohali, MCh Urology, Kidney Stone, Prostate Surgery, Laser Surgery, Andrologist Mohali',
-    ogTitle: 'Dr. Manish Ahuja | MCh Urology & Robotic Surgery',
-    ogDesc: 'Director – Urology & Robotic Surgery at Max Superspecialty Hospital, Mohali.',
-    canonical: 'https://www.drmanishahuja.com'
+    title: 'Dr. Manish Ahuja | Best Urologist & Robotic Surgeon in Mohali & Kharar | Max Superspecialty Hospital',
+    desc: 'Dr. Manish Ahuja (MBBS, MS, MCh) — Director Urology & Da Vinci Robotic Surgeon in Mohali & Kharar (21+ yrs, 14,000+ surgeries). Book Max Hospital or Clinic OPD.',
+    keywords: 'Dr Manish Ahuja, Best Urologist in Mohali, Urologist in Kharar, Best Urologist in Chandigarh, Director Urology Max Superspecialty Hospital Mohali, Ahuja Diagnostic Centre Kidney Care Clinic Kharar, Da Vinci Robotic Surgery Mohali, HoLEP Mohali, Rezum Water Vapour Therapy Mohali, UroLift Mohali, HIVEC Therapy, Kidney Stone RIRS PCNL, Penile Implant, Peyronie\'s Disease, Andrologist Tricity',
+    ogTitle: 'Dr. Manish Ahuja | Best Urologist & Robotic Surgeon in Mohali & Kharar',
+    ogDesc: 'Director – Urology at Max Superspecialty Hospital, Mohali & Ahuja Diagnostic Centre & Kidney Care Clinic, Kharar. 21+ years experience, 14,000+ surgeries, Da Vinci Robotic Surgery, HoLEP, Rezūm, UroLift, HIVEC, RIRS & Andrology.',
+    canonical: 'https://www.drmanishahuja.com/'
   },
   hero: {
     line1: 'Advanced Urology &',
@@ -53,18 +53,47 @@ const DEFAULTS = {
     { id: 6, anchor: 'male-health', icon: '👨', title: 'Male Sexual Health', desc: 'Expert care for erectile dysfunction, male infertility, hypospadias, and andrology conditions.', tags: ['Erectile Dysfunction', 'Male Infertility', 'Varicocele'], gradient: 'gradient-teal' }
   ],
   procedures: [
-    { id: 1, title: 'Radical Prostatectomy', desc: 'Complete robotic removal of prostate gland for prostate cancer with nerve-sparing technique', category: 'robotic' },
-    { id: 2, title: 'Radical Nephrectomy', desc: 'Robotic kidney removal for renal cell carcinoma with lymph node dissection', category: 'robotic' },
-    { id: 3, title: 'Partial Nephrectomy', desc: 'Kidney-sparing tumour excision using robotic precision for small renal masses', category: 'robotic' },
-    { id: 4, title: 'Radical Cystectomy', desc: 'Robotic bladder removal with neobladder/ileal conduit reconstruction for bladder cancer', category: 'robotic' },
-    { id: 5, title: 'Pyeloplasty', desc: 'Robotic repair of UPJ obstruction causing hydronephrosis', category: 'robotic' },
-    { id: 6, title: 'Laparoscopic Nephrectomy', desc: 'Minimally invasive kidney removal via small keyhole incisions', category: 'laparoscopic' },
-    { id: 7, title: 'Laparoscopic Adrenalectomy', desc: 'Minimally invasive adrenal gland removal for tumours and endocrine disorders', category: 'laparoscopic' },
-    { id: 8, title: 'PCNL', desc: 'Percutaneous nephrolithotomy for large and complex kidney stones', category: 'endoscopic' },
-    { id: 9, title: 'URS / RIRS', desc: 'Ureteroscopy and retrograde intrarenal surgery for ureteric and kidney stones', category: 'endoscopic' },
-    { id: 10, title: 'TURP / HoLEP', desc: 'Transurethral resection / holmium laser enucleation of prostate for BPH', category: 'endoscopic' },
-    { id: 11, title: 'Cystoscopy & TURBT', desc: 'Bladder cancer diagnosis and endoscopic tumour resection', category: 'endoscopic' },
-    { id: 12, title: 'Varicocelectomy', desc: 'Laparoscopic treatment of varicocele to improve male fertility', category: 'laparoscopic' }
+    { id: 1, title: 'Robotic Radical Prostatectomy (RARP)', desc: 'Nerve-sparing da Vinci robotic removal of prostate gland for prostate cancer with superior continence & potency outcomes', category: 'robotic' },
+    { id: 2, title: 'Robotic Radical Nephrectomy', desc: 'Robotic kidney removal for renal cell carcinoma with precision vascular control and lymph node dissection', category: 'robotic' },
+    { id: 3, title: 'Robotic Partial Nephrectomy', desc: 'Kidney-sparing tumour excision using robotic precision for small and complex renal masses', category: 'robotic' },
+    { id: 4, title: 'Robotic Radical Cystectomy', desc: 'Robotic bladder removal with intracorporeal neobladder or ileal conduit reconstruction for bladder cancer', category: 'robotic' },
+    { id: 5, title: 'Robotic Pyeloplasty', desc: 'Robotic reconstruction of ureteropelvic junction (UPJ) obstruction causing hydronephrosis', category: 'robotic' },
+    { id: 6, title: 'Robotic Adrenalectomy', desc: 'Da Vinci robotic removal of adrenal gland tumours with minimal blood loss and rapid recovery', category: 'robotic' },
+    { id: 7, title: 'Robotic Ureteral Reconstruction', desc: 'Robotic ureteric reimplantation and stricture reconstruction for complex ureteral injuries', category: 'robotic' },
+    { id: 8, title: 'Robotic Simple Prostatectomy', desc: 'Minimally invasive robotic enucleation for very large benign prostatic hyperplasia (BPH) glands', category: 'robotic' },
+    { id: 9, title: 'Laparoscopic Simple & Radical Nephrectomy', desc: 'Keyhole laparoscopic kidney removal for non-functioning kidneys or renal cancer', category: 'laparoscopic' },
+    { id: 10, title: 'Laparoscopic Partial Nephrectomy', desc: 'Minimally invasive nephron-sparing removal of kidney tumours via small keyhole incisions', category: 'laparoscopic' },
+    { id: 11, title: 'Laparoscopic Pyeloplasty', desc: 'Keyhole reconstructive repair of UPJ obstruction to restore normal kidney drainage', category: 'laparoscopic' },
+    { id: 12, title: 'Laparoscopic Adrenalectomy', desc: 'Minimally invasive laparoscopic adrenal gland removal for adrenal tumours and endocrine disorders', category: 'laparoscopic' },
+    { id: 13, title: 'Laparoscopic Ureterolithotomy & Pyelolithotomy', desc: 'Keyhole stone removal for large, impacted ureteric or renal pelvic stones', category: 'laparoscopic' },
+    { id: 14, title: 'Laparoscopic Renal Cyst Decortication', desc: 'Minimally invasive keyhole unroofing of large symptomatic or complex renal cysts', category: 'laparoscopic' },
+    { id: 15, title: 'Laparoscopic Donor Nephrectomy', desc: 'Safe, minimally invasive kidney retrieval for live-donor renal transplantation', category: 'laparoscopic' },
+    { id: 16, title: 'Laparoscopic Ureteric Reimplantation & VVF Repair', desc: 'Keyhole reconstructive repair of lower ureteric strictures and vesicovaginal fistula', category: 'laparoscopic' },
+    { id: 17, title: 'Laparoscopic Varicocelectomy & Orchidopexy', desc: 'Minimally invasive laparoscopic treatment of varicocele and undescended testis', category: 'laparoscopic' },
+    { id: 18, title: 'PCNL & Mini-PCNL', desc: 'Standard and miniaturised percutaneous nephrolithotomy for large and complex kidney stones', category: 'endoscopic' },
+    { id: 19, title: 'URS & RIRS', desc: 'Semirigid ureteroscopy and flexible retrograde intrarenal laser surgery for ureteric and kidney stones', category: 'endoscopic' },
+    { id: 20, title: 'TURP & HoLEP', desc: 'Bipolar transurethral resection and holmium laser enucleation of prostate for BPH', category: 'endoscopic' },
+    { id: 21, title: 'Cystoscopy & TURBT', desc: 'Diagnostic video cystoscopy and endoscopic resection of bladder tumours', category: 'endoscopic' },
+    { id: 22, title: 'Optical Internal Urethrotomy (OIU / VIU)', desc: 'Endoscopic cold-knife or laser incision of short urethral strictures', category: 'endoscopic' },
+    { id: 23, title: 'Cystolitholapaxy', desc: 'Endoscopic laser or pneumatic fragmentation and removal of bladder stones without incision', category: 'endoscopic' },
+    { id: 24, title: 'DJ Stenting & Endopyelotomy', desc: 'Ureteric stent placement/exchange and endoscopic incision for ureteral/UPJ narrowing', category: 'endoscopic' },
+    { id: 25, title: 'Bladder Neck Incision (BNI)', desc: 'Endoscopic relief of bladder neck obstruction in younger men and small prostates', category: 'endoscopic' },
+    { id: 26, title: 'Microsurgical Varicocelectomy', desc: 'High-magnification subinguinal varicocele repair preserving arteries and lymphatics to improve fertility', category: 'microsurgical' },
+    { id: 27, title: 'Microsurgical Vasovasostomy & Vasoepididymostomy', desc: 'Precision microsurgical reconstruction for obstructive azoospermia and male fertility restoration', category: 'microsurgical' },
+    { id: 28, title: 'Micro-TESE', desc: 'Operating microscope-guided testicular sperm extraction for non-obstructive azoospermia', category: 'microsurgical' },
+    { id: 29, title: 'Microsurgical Spermatic Cord Denervation', desc: 'Targeted microsurgical nerve-sparing relief for chronic refractory scrotal/testicular pain', category: 'microsurgical' },
+    { id: 30, title: 'Microsurgical Urethroplasty & Urethral Reconstruction', desc: 'High-magnification buccal mucosal graft and anastomotic repair for complex urethral strictures', category: 'microsurgical' },
+    { id: 31, title: 'TRUS-Guided Prostate Biopsy', desc: 'Transrectal ultrasound-guided targeted prostate biopsy for prostate cancer diagnosis', category: 'ultrasound-guided' },
+    { id: 32, title: 'Ultrasound-Guided PCNL / PCN', desc: 'Radiation-free precision percutaneous renal puncture for stone surgery and nephrostomy tube placement', category: 'ultrasound-guided' },
+    { id: 33, title: 'USG-Guided Suprapubic Cystostomy (SPC)', desc: 'Safe real-time ultrasound-guided suprapubic bladder drainage catheter placement', category: 'ultrasound-guided' },
+    { id: 34, title: 'USG-Guided Renal Cyst Aspiration & Sclerotherapy', desc: 'Minimally invasive ultrasound-guided drainage and ablation of painful renal cysts', category: 'ultrasound-guided' },
+    { id: 35, title: 'TRUS-Guided Prostatic & Pelvic Abscess Drainage', desc: 'Precision ultrasound-guided aspiration and drainage of prostatic or perirenal collections', category: 'ultrasound-guided' },
+    { id: 36, title: 'Rezūm Water Vapour Therapy', desc: 'Minimally invasive water vapour steam ablation for enlarged prostate (BPH) preserving sexual & ejaculatory function', category: 'advanced-technology' },
+    { id: 37, title: 'UroLift System', desc: 'Minimally invasive prostatic urethral lift using tiny implants without tissue cutting or thermal ablation', category: 'advanced-technology' },
+    { id: 38, title: 'HIVEC Therapy', desc: 'Hyperthermic Intravesical Chemotherapy — heated recirculating intravesical chemotherapy for non-muscle-invasive bladder cancer', category: 'advanced-technology' },
+    { id: 39, title: 'Advanced Laser Procedures', desc: 'High-power Holmium (HoLEP) & Thulium Fiber Laser (TFL) precision surgery for enlarged prostate, stones & urological tumours', category: 'advanced-technology' },
+    { id: 40, title: 'Penile Implant (Penile Prosthesis)', desc: 'Inflatable & malleable penile prosthesis implantation for severe refractory erectile dysfunction with natural function', category: 'advanced-technology' },
+    { id: 41, title: 'Penile Curvature Procedure (Peyronie\'s Repair)', desc: 'Surgical correction of penile curvature (tunical plication, plaque incision & grafting) for Peyronie\'s disease', category: 'advanced-technology' }
   ],
   achievements: [
     { id: 1, icon: '🏆', title: 'MCh Super-Specialty', desc: 'Highest postgraduate qualification in Urology — MCh (Urology & Robotic Surgery)' },
@@ -95,7 +124,7 @@ const DEFAULTS = {
     addr2: 'Sahibzada Ajit Singh Nagar (Mohali) – 160055',
     state: 'Punjab, India',
     clinic2Name: 'Ahuja Diagnostic Centre & Kidney Care Clinic',
-    clinic2Addr: 'SCO 9, Opposite Gulmohar Complex, NH21 (Near Auston Gym), Desumajra, Sector 123, Kharar, Punjab 140301',
+    clinic2Addr: 'SCO 9, Opposite Gulmohar Complex, NH21 (Near Auston Gym), Desumajra, Sector 126, Kharar, Punjab 140301',
     clinic2Phone: '9056177788',
     opdDays: 'Mon – Sat',
     opdHours: '9:00 AM – 5:00 PM',
@@ -106,8 +135,10 @@ const DEFAULTS = {
     email: 'contact@drmanishahuja.com',
     website: 'www.drmanishahuja.com',
     bookingUrl: 'https://calendar.app.google/mxPdqcNZrv83dyRo8',
-    fb: '#',
-    yt: '#'
+    clinic2BookingUrl: 'https://calendar.app.google/8qHkwBWcFi6VQJq79',
+    fb: 'https://www.facebook.com/share/1M2RHvUx8v/?mibextid=wwXIfr',
+    ig: 'https://www.instagram.com/drmanishahuja?avpt=MXZzNDd5NGJ0OXJmcg%3D%3D&utm_source=qr',
+    yt: 'https://youtube.com/@drmanishahuja7664?si=NBCgMio97PUS_Dsb'
   }
 };
 
@@ -290,8 +321,19 @@ function loadData() {
   if (siteData.contact && siteData.contact.clinic2Name === 'Ahuja Diagnostic Centre') {
     siteData.contact.clinic2Name = DEFAULTS.contact.clinic2Name;
   }
+  if (siteData.contact && siteData.contact.clinic2Addr && siteData.contact.clinic2Addr.includes('Sector 123')) {
+    siteData.contact.clinic2Addr = siteData.contact.clinic2Addr.replace(/Sector 123/g, 'Sector 126');
+  }
   if (siteData.contact && (!siteData.contact.bookingUrl || siteData.contact.bookingUrl === 'https://calendar.app.google/pEAP6hYr2eLYeUj47')) {
     siteData.contact.bookingUrl = DEFAULTS.contact.bookingUrl;
+  }
+  if (siteData.contact && !siteData.contact.clinic2BookingUrl) {
+    siteData.contact.clinic2BookingUrl = DEFAULTS.contact.clinic2BookingUrl;
+  }
+  if (siteData.contact) {
+    if (!siteData.contact.fb || siteData.contact.fb === '#') siteData.contact.fb = DEFAULTS.contact.fb;
+    if (!siteData.contact.ig || siteData.contact.ig === '#') siteData.contact.ig = DEFAULTS.contact.ig;
+    if (!siteData.contact.yt || siteData.contact.yt === '#') siteData.contact.yt = DEFAULTS.contact.yt;
   }
   if (Array.isArray(siteData.faq)) {
     siteData.faq = siteData.faq.map(f => {
@@ -735,8 +777,9 @@ function renderProcedures() {
   (siteData.procedures || []).forEach((p, i) => {
     const div = document.createElement('div');
     div.className = 'item-card';
-    const catColors = { robotic: '#8b5cf6', laparoscopic: '#0ea5e9', endoscopic: '#0d9488' };
-    const rgb = p.category === 'robotic' ? '139,92,246' : (p.category === 'laparoscopic' ? '14,165,233' : '13,148,136');
+    const catColors = { robotic: '#8b5cf6', laparoscopic: '#0ea5e9', endoscopic: '#0d9488', microsurgical: '#b45309', 'ultrasound-guided': '#0369a1', 'advanced-technology': '#be123c' };
+    const rgbMap = { robotic: '139,92,246', laparoscopic: '14,165,233', endoscopic: '13,148,136', microsurgical: '245,158,11', 'ultrasound-guided': '2,132,199', 'advanced-technology': '225,29,72' };
+    const rgb = rgbMap[p.category] || '13,148,136';
     div.innerHTML = `
       <div class="item-card-head">
         <div class="item-card-title">${esc(p.title)}</div>
@@ -777,6 +820,9 @@ function openProcedureModal(i, p) {
         <option value="robotic" ${p.category === 'robotic' ? 'selected' : ''}>Robotic</option>
         <option value="laparoscopic" ${p.category === 'laparoscopic' ? 'selected' : ''}>Laparoscopic</option>
         <option value="endoscopic" ${p.category === 'endoscopic' ? 'selected' : ''}>Endoscopic</option>
+        <option value="microsurgical" ${p.category === 'microsurgical' ? 'selected' : ''}>Microsurgical</option>
+        <option value="ultrasound-guided" ${p.category === 'ultrasound-guided' ? 'selected' : ''}>Ultrasound Guided</option>
+        <option value="advanced-technology" ${p.category === 'advanced-technology' ? 'selected' : ''}>Advanced Technology</option>
       </select>
     </div>`, () => {
     const title = getValue('mProcTitle');
@@ -1010,8 +1056,10 @@ function loadContactForm() {
   setValue('contactEmail', c.email);
   setValue('contactWebsite', c.website);
   setValue('contactBookingUrl', c.bookingUrl !== undefined ? c.bookingUrl : DEFAULTS.contact.bookingUrl);
-  setValue('socialFB', c.fb);
-  setValue('socialYT', c.yt);
+  setValue('contactClinic2BookingUrl', c.clinic2BookingUrl !== undefined ? c.clinic2BookingUrl : DEFAULTS.contact.clinic2BookingUrl);
+  setValue('socialFB', c.fb !== undefined ? c.fb : DEFAULTS.contact.fb);
+  setValue('socialIG', c.ig !== undefined ? c.ig : DEFAULTS.contact.ig);
+  setValue('socialYT', c.yt !== undefined ? c.yt : DEFAULTS.contact.yt);
   loadedSections.contact = true;
 }
 
@@ -1022,7 +1070,7 @@ function _collectContactFromForm() {
     clinic2Name: 'clinic2Name', clinic2Addr: 'clinic2Addr', clinic2Phone: 'clinic2Phone',
     opdDays: 'opdDays', opdHours: 'opdHours', emergency: 'emergency',
     phone1: 'contactPhone1', phone2: 'contactPhone2', wa: 'contactWA', email: 'contactEmail',
-    website: 'contactWebsite', bookingUrl: 'contactBookingUrl', fb: 'socialFB', yt: 'socialYT'
+    website: 'contactWebsite', bookingUrl: 'contactBookingUrl', clinic2BookingUrl: 'contactClinic2BookingUrl', fb: 'socialFB', ig: 'socialIG', yt: 'socialYT'
   };
   for (const [key, id] of Object.entries(fields)) {
     siteData.contact[key] = getValue(id);

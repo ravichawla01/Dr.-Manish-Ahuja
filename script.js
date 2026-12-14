@@ -263,9 +263,24 @@ function loadAdminData(directPayload) {
         const pg = document.getElementById('procedures-grid');
         if (pg) {
           pg.innerHTML = data.procedures.map(p => {
-            const bc = p.category === 'robotic' ? 'robotic-badge' :
-                       p.category === 'laparoscopic' ? 'lap-badge' : 'endo-badge';
-            const cl = p.category ? p.category.charAt(0).toUpperCase() + p.category.slice(1) : 'Procedure';
+            const badgeMap = {
+              robotic: 'robotic-badge',
+              laparoscopic: 'lap-badge',
+              endoscopic: 'endo-badge',
+              microsurgical: 'micro-badge',
+              'ultrasound-guided': 'usg-badge',
+              'advanced-technology': 'adv-badge'
+            };
+            const labelMap = {
+              robotic: 'Robotic',
+              laparoscopic: 'Laparoscopic',
+              endoscopic: 'Endoscopic',
+              microsurgical: 'Microsurgical',
+              'ultrasound-guided': 'Ultrasound Guided',
+              'advanced-technology': 'Advanced Technology'
+            };
+            const bc = badgeMap[p.category] || 'endo-badge';
+            const cl = labelMap[p.category] || (p.category ? p.category.charAt(0).toUpperCase() + p.category.slice(1) : 'Procedure');
             return '<div class="proc-card" data-category="' + escHTML(p.category || 'all') + '">' +
               '<div class="proc-badge ' + bc + '">' + cl + '</div>' +
               '<h4>' + escHTML(p.title) + '</h4>' +
@@ -379,14 +394,22 @@ function loadAdminData(directPayload) {
         // Second clinic address (Ahuja Diagnostic Centre & Kidney Care Clinic, Kharar)
         const defC = (fileData && fileData.contact) || {};
         const calBtn = document.getElementById('book-calendar-btn');
+        const c1Link = document.getElementById('appt-clinic1-link');
         let bUrl = c.bookingUrl || defC.bookingUrl;
         if (bUrl === 'https://calendar.app.google/pEAP6hYr2eLYeUj47' && defC.bookingUrl) bUrl = defC.bookingUrl;
         if (calBtn && bUrl) calBtn.href = bUrl;
+        if (c1Link && bUrl) c1Link.href = bUrl;
+        const calClinicBtn = document.getElementById('book-clinic-calendar-btn');
+        const c2Link = document.getElementById('appt-clinic2-link');
+        const c2Url = c.clinic2BookingUrl || defC.clinic2BookingUrl;
+        if (calClinicBtn && c2Url) calClinicBtn.href = c2Url;
+        if (c2Link && c2Url) c2Link.href = c2Url;
         let c2Name = c.clinic2Name !== undefined ? c.clinic2Name : defC.clinic2Name;
         if (c2Name === 'Ahuja Diagnostic Centre' && defC.clinic2Name) c2Name = defC.clinic2Name;
         const ac2 = document.getElementById('appt-clinic2-name');
         if (ac2 && c2Name) ac2.textContent = c2Name;
-        const c2Addr = c.clinic2Addr !== undefined ? c.clinic2Addr : defC.clinic2Addr;
+        let c2Addr = c.clinic2Addr !== undefined ? c.clinic2Addr : defC.clinic2Addr;
+        if (c2Addr && c2Addr.includes('Sector 123')) c2Addr = c2Addr.replace(/Sector 123/g, 'Sector 126');
         const c2Phone = c.clinic2Phone !== undefined ? c.clinic2Phone : defC.clinic2Phone;
         const c2Item = document.getElementById('contact-clinic2-item');
         if (c2Item) c2Item.style.display = (c2Name || c2Addr) ? '' : 'none';
@@ -417,6 +440,14 @@ function loadAdminData(directPayload) {
           fC2Ph.textContent = c2Phone;
           fC2Ph.href = 'tel:' + c2Phone.replace(/[\s\-]/g, '');
         }
+        const hC2Badge = document.getElementById('hero-clinic2-badge');
+        const hC2Name = document.getElementById('hero-clinic2-name');
+        const hC2Addr = document.getElementById('hero-clinic2-addr');
+        if (hC2Badge) hC2Badge.style.display = (c2Name || c2Addr) ? '' : 'none';
+        if (hC2Name && c2Name) hC2Name.textContent = c2Name;
+        if (hC2Addr && (c2Addr || c2Phone)) {
+          hC2Addr.textContent = [c2Addr, c2Phone ? ('Mob: ' + c2Phone) : ''].filter(Boolean).join(' · ');
+        }
         const opdEl = document.getElementById('contact-opd-hours');
         if (opdEl) {
           opdEl.innerHTML =
@@ -424,13 +455,23 @@ function loadAdminData(directPayload) {
             escHTML(c.opdHours || '9:00 AM \u2013 5:00 PM') + '<br/>' +
             escHTML(c.emergency || 'Emergency: 24\xD77 Available');
         }
-        if (c.fb) {
+        if (c.fb && c.fb !== '#') {
           const fbLink = document.querySelector('.footer-social a[aria-label="Facebook"]');
           if (fbLink) fbLink.href = c.fb;
+          const floatFb = document.getElementById('floating-fb');
+          if (floatFb) floatFb.href = c.fb;
         }
-        if (c.yt) {
+        if (c.ig && c.ig !== '#') {
+          const igLink = document.querySelector('.footer-social a[aria-label="Instagram"]');
+          if (igLink) igLink.href = c.ig;
+          const floatIg = document.getElementById('floating-ig');
+          if (floatIg) floatIg.href = c.ig;
+        }
+        if (c.yt && c.yt !== '#') {
           const ytLink = document.querySelector('.footer-social a[aria-label="YouTube"]');
           if (ytLink) ytLink.href = c.yt;
+          const floatYt = document.getElementById('floating-yt');
+          if (floatYt) floatYt.href = c.yt;
         }
       }
     }
@@ -450,6 +491,16 @@ function loadAdminData(directPayload) {
       if (md && seoObj.desc) md.setAttribute('content', seoObj.desc);
       const mk = document.querySelector('meta[name="keywords"]');
       if (mk && seoObj.keywords) mk.setAttribute('content', seoObj.keywords);
+      const ogt = document.querySelector('meta[property="og:title"]');
+      if (ogt && (seoObj.ogTitle || seoObj.title)) ogt.setAttribute('content', seoObj.ogTitle || seoObj.title);
+      const ogd = document.querySelector('meta[property="og:description"]');
+      if (ogd && (seoObj.ogDesc || seoObj.desc)) ogd.setAttribute('content', seoObj.ogDesc || seoObj.desc);
+      const twt = document.querySelector('meta[name="twitter:title"]');
+      if (twt && (seoObj.ogTitle || seoObj.title)) twt.setAttribute('content', seoObj.ogTitle || seoObj.title);
+      const twd = document.querySelector('meta[name="twitter:description"]');
+      if (twd && (seoObj.ogDesc || seoObj.desc)) twd.setAttribute('content', seoObj.ogDesc || seoObj.desc);
+      const can = document.querySelector('link[rel="canonical"]');
+      if (can && seoObj.canonical) can.setAttribute('href', seoObj.canonical);
     }
 
   } catch (e) { console.warn('Admin data load error:', e); }
@@ -717,8 +768,9 @@ function bindProcedureTabHandlers() {
       tab.classList.add('active');
 
       const category = tab.getAttribute('data-tab');
+      let visibleIdx = 0;
 
-      cards.forEach((card, idx) => {
+      cards.forEach(card => {
         const cardCat = card.getAttribute('data-category');
         const show = category === 'all' || cardCat === category;
 
@@ -726,10 +778,12 @@ function bindProcedureTabHandlers() {
           card.classList.remove('hidden');
           card.style.opacity = '0';
           card.style.transform = 'translateY(16px)';
+          const delay = visibleIdx * 40;
+          visibleIdx++;
           setTimeout(() => {
             card.style.opacity = '1';
             card.style.transform = 'translateY(0)';
-          }, idx * 60);
+          }, delay);
         } else {
           card.classList.add('hidden');
         }
