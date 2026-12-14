@@ -6,11 +6,11 @@
 
 // ===== DEFAULT DATA =====
 const DEFAULTS = {
-  _updatedAt: 1700000000000,
+  _updatedAt: 1797217000000,
   credentials: { user: 'admin', pass: 'admin123' },
   seo: {
     title: 'Dr. Manish Ahuja | Director – Urology & Robotic Surgeon | Max Superspecialty Hospital Mohali',
-    desc: 'Dr. Manish Ahuja – MBBS, MS, MCh | Director – Urology at Max Superspecialty Hospital Mohali. Senior Urologist, Laser and Robotic Surgeon & Andrologist with 18+ years experience in robotic prostatectomy, kidney cancer surgery, stone disease & andrology.',
+    desc: 'Dr. Manish Ahuja – MBBS, MS, MCh | Director – Urology at Max Superspecialty Hospital Mohali. Senior Urologist, Laser and Robotic Surgeon & Andrologist with 21+ years experience in robotic prostatectomy, kidney cancer surgery, stone disease & andrology.',
     keywords: 'Dr Manish Ahuja, Urologist Mohali, Director Urology, Robotic Surgery Mohali, Max Superspecialty Hospital Mohali, MCh Urology, Kidney Stone, Prostate Surgery, Laser Surgery, Andrologist Mohali',
     ogTitle: 'Dr. Manish Ahuja | MCh Urology & Robotic Surgery',
     ogDesc: 'Director – Urology & Robotic Surgery at Max Superspecialty Hospital, Mohali.',
@@ -20,21 +20,21 @@ const DEFAULTS = {
     line1: 'Advanced Urology &',
     line2: 'Robotic Surgery',
     line3: 'in Mohali',
-    subtitle: '<strong>Director – Urology | MBBS, MS, MCh | Laser &amp; Robotic Surgeon | Andrologist</strong> — 18+ years of excellence in minimally invasive urology, da Vinci robotic surgery, advanced endourology &amp; andrology at Max Superspecialty Hospital, Mohali.',
+    subtitle: '<strong>Director – Urology | MBBS, MS, MCh | Laser &amp; Robotic Surgeon | Andrologist</strong> — 21+ years of excellence in minimally invasive urology, da Vinci robotic surgery, advanced endourology &amp; andrology at Max Superspecialty Hospital, Mohali.',
     badge: '',
     btn1: 'Book Consultation',
     btn2: "WhatsApp Dr. Ahuja's Team",
-    statYears: 18,
-    statSurgeries: 5000,
+    statYears: 21,
+    statSurgeries: 14000,
     statReviews: 300,
     statRoboticLabel: 'Da Vinci'
   },
   about: {
     doctorName: 'Dr. Manish Ahuja',
     doctorTitle: 'Director – Urology',
-    doctorYears: '18+',
-    intro: 'Director – Urology at <strong>Max Superspecialty Hospital, Mohali</strong>, Dr. Manish Ahuja is an experienced urologist, laser surgeon and robotic surgeon with over <strong>18 years of experience</strong> in the diagnosis and treatment of a wide spectrum of urological disorders.',
-    desc: 'With a special interest in minimally invasive surgery, advanced endourology, robotic surgery and andrology, Dr. Ahuja is committed to combining contemporary medical technology with evidence-based clinical practice and compassionate patient care. As <strong>Director – Urology</strong> at Max Superspecialty Hospital, Mohali, he aims to advance the delivery of specialised urological care by developing a comprehensive, technology-driven and patient-centric department.',
+    doctorYears: '21+',
+    intro: 'Director – Urology at <strong>Max Superspecialty Hospital, Mohali</strong>, Dr. Manish Ahuja is an experienced urologist, laser surgeon and robotic surgeon with over <strong>21 years of experience</strong> in the diagnosis and treatment of a wide spectrum of urological disorders.',
+    desc: 'With a special interest in minimally invasive surgery, advanced endourology, robotic surgery and andrology, Dr. Ahuja is committed to combining contemporary medical technology with evidence-based clinical practice and compassionate patient care. As <strong>Director – Urology</strong> at Max Superspecialty Hospital, Mohali, he aims to advance the delivery of specialised urological care by developing a comprehensive, technology-driven and patient-centric department. His vision is to make advanced surgical techniques, personalised treatment strategies and multidisciplinary expertise accessible to patients across Mohali, Chandigarh, the Tricity region and neighbouring states.<br/><br/>A former Associate Professor at Christian Medical College (CMC), Ludhiana, he subsequently spent 17 years at Fortis Hospital, Mohali, developing extensive expertise in advanced urology and minimally invasive surgery.<br/><br/>He undertook an international observership in robotic surgery at NewYork-Presbyterian Hospital, New York, USA, under the mentorship of Dr. Ashutosh Tewari.<br/><br/>His areas of specialisation include robotic urological surgery, HoLEP, Rezūm therapy, advanced laser prostate surgery, RIRS, Mini-PCNL, urethral reconstruction and andrology. He has a particular interest in innovative treatments for prostate disorders, kidney stones and complex urethral strictures.<br/><br/>With several pioneering contributions to urology in North India, Dr. Ahuja combines surgical expertise, contemporary technology and evidence-based medicine to deliver individualised patient care.<br/><br/>As Director – Urology at Max Superspecialty Hospital, Mohali, his vision is to advance comprehensive urological care through innovation, clinical excellence and academic development.',
     hospital: 'Max Superspecialty Hospital, Mohali',
     qualifications: [
       { icon: '🎓', degree: 'MBBS', institution: 'Medical Graduate' },
@@ -71,7 +71,7 @@ const DEFAULTS = {
     { id: 2, icon: '🤖', title: 'Robotic Surgery Director', desc: 'Director – Urology at Max Superspecialty Hospital, Mohali — pioneering da Vinci robotic urological surgery in the Tricity region' },
     { id: 3, icon: '📚', title: 'Publications & Research', desc: 'Multiple peer-reviewed publications in national & international urology journals' },
     { id: 4, icon: '🎤', title: 'Conference Speaker', desc: 'Invited faculty at national urology conferences and workshops on robotic surgery, advanced endourology & andrology' },
-    { id: 5, icon: '🌟', title: '5000+ Surgeries', desc: 'Successfully performed over 5,000 urological procedures across 18+ years of clinical excellence' },
+    { id: 5, icon: '🌟', title: '14000+ Surgeries', desc: 'Successfully performed over 14,000 urological procedures across 21+ years of clinical excellence' },
     { id: 6, icon: '🏥', title: 'Max Superspecialty Hospital', desc: 'Director – Urology at Max Superspecialty Hospital, Mohali — NABH & NABL accredited centre of excellence' }
   ],
   testimonials: [

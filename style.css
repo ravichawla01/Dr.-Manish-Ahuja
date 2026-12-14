@@ -706,15 +706,19 @@ input, textarea, select { font-family: inherit; }
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  gap: 64px;
+  align-items: start;
+}
+.about-img-col {
+  position: sticky;
+  top: 96px;
 }
 .about-img-wrap {
   position: relative;
 }
 .about-img {
   width: 100%;
-  height: 560px;
+  height: 760px;
   object-fit: cover;
   object-position: top center;
   border-radius: var(--radius-xl);
@@ -962,16 +966,19 @@ input, textarea, select { font-family: inherit; }
 /* Da Vinci image in robotic card */
 .davinci-img-wrap {
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  padding: 16px 16px 46px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
 .davinci-img {
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: 440px;
+  object-fit: contain;
   object-position: center;
-  filter: brightness(1.05) saturate(1.1);
+  display: block;
   border-radius: var(--radius-md);
 }
 .davinci-label {
@@ -979,11 +986,11 @@ input, textarea, select { font-family: inherit; }
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgba(12,26,46,0.9), transparent);
-  color: rgba(255,255,255,0.8);
-  font-size: 12px;
+  background: linear-gradient(135deg, rgba(12,26,46,0.95), rgba(13,148,136,0.92));
+  color: #ffffff;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 16px 12px 8px;
+  padding: 10px 12px;
   text-align: center;
   letter-spacing: 0.03em;
 }
@@ -1604,7 +1611,8 @@ input, textarea, select { font-family: inherit; }
   .hero-buttons { justify-content: center; }
   .hero-stats { justify-content: space-around; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .about-img { height: 400px; }
+  .about-img-col { position: static; }
+  .about-img { height: 480px; }
   .robotic-grid { grid-template-columns: 1fr; gap: 48px; }
   .specialities-grid { grid-template-columns: repeat(2, 1fr); }
   .procedures-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1629,6 +1637,7 @@ input, textarea, select { font-family: inherit; }
   .procedures-grid { grid-template-columns: repeat(2, 1fr); }
   .achievements-grid { grid-template-columns: 1fr; }
   .robotic-stat-grid { grid-template-columns: 1fr 1fr; }
+  .davinci-img { height: 320px; }
   .form-row { grid-template-columns: 1fr; }
   .contact-form { padding: 24px 20px; }
   .footer-grid { grid-template-columns: 1fr; }
