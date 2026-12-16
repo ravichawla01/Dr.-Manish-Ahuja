@@ -4,9 +4,9 @@
    ============================================================ */
 
 window.DR_AHUJA_DATA = {
-  _updatedAt: 1797268500000,
+  _updatedAt: 1797410500000,
   seo: {
-    title: "Dr. Manish Ahuja | Best Urologist & Robotic Surgeon in Mohali & Kharar | Max Superspecialty Hospital",
+    title: "Dr. Manish Ahuja | Official Website – Best Urologist & Robotic Surgeon Mohali & Kharar",
     desc: "Dr. Manish Ahuja (MBBS, MS, MCh) — Director Urology & Da Vinci Robotic Surgeon in Mohali & Kharar (21+ yrs, 14,000+ surgeries). Book Max Hospital or Clinic OPD.",
     keywords: "Dr Manish Ahuja, Best Urologist in Mohali, Urologist in Kharar, Best Urologist in Chandigarh, Director Urology Max Superspecialty Hospital Mohali, Ahuja Diagnostic Centre Kidney Care Clinic Kharar, Da Vinci Robotic Surgery Mohali, HoLEP Mohali, Rezum Water Vapour Therapy Mohali, UroLift Mohali, HIVEC Therapy, Kidney Stone RIRS PCNL, Penile Implant, Peyronie's Disease, Andrologist Tricity",
     ogTitle: "Dr. Manish Ahuja | Best Urologist & Robotic Surgeon in Mohali & Kharar",
@@ -17,7 +17,7 @@ window.DR_AHUJA_DATA = {
     line1: "Advanced Urology &",
     line2: "Robotic Surgery",
     line3: "in Mohali",
-    subtitle: "<strong>Director – Urology | MBBS, MS, MCh | Laser &amp; Robotic Surgeon | Andrologist</strong> — 21+ years of excellence in minimally invasive urology, da Vinci robotic surgery, advanced endourology &amp; andrology at Max Superspecialty Hospital, Mohali.",
+    subtitle: "<strong>Dr. Manish Ahuja &mdash; Director – Urology | MBBS, MS, MCh | Laser &amp; Robotic Surgeon | Andrologist</strong> — 21+ years of excellence in minimally invasive urology, da Vinci robotic surgery, advanced endourology &amp; andrology at Max Superspecialty Hospital, Mohali.",
     badge: "",
     btn1: "Book Consultation",
     btn2: "WhatsApp Dr. Ahuja's Team",
@@ -132,7 +132,7 @@ window.DR_AHUJA_DATA = {
     email: "contact@drmanishahuja.com",
     website: "www.drmanishahuja.com",
     bookingUrl: "https://calendar.app.google/mxPdqcNZrv83dyRo8",
-    clinic2BookingUrl: "https://calendar.app.google/8qHkwBWcFi6VQJq79",
+    clinic2BookingUrl: "https://calendar.app.google/vHR2KVxAexLZpnKWA",
     fb: "https://www.facebook.com/share/1M2RHvUx8v/?mibextid=wwXIfr",
     ig: "https://www.instagram.com/drmanishahuja?avpt=MXZzNDd5NGJ0OXJmcg%3D%3D&utm_source=qr",
     yt: "https://youtube.com/@drmanishahuja7664?si=NBCgMio97PUS_Dsb"

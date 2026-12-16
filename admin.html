@@ -12,8 +12,36 @@
 </head>
 <body>
 
+<!-- ===== ADMIN LOGIN LOCK SCREEN ===== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-bg"></div>
+  <form class="login-card" id="loginForm" onsubmit="doLogin(event)" autocomplete="on">
+    <div class="login-logo">
+      <img src="doctor.jpg" alt="Dr. Manish Ahuja" class="login-logo-img"/>
+    </div>
+    <h1 class="login-title">Admin Panel</h1>
+    <p class="login-sub">Dr. Manish Ahuja · Urology &amp; Robotic Surgery</p>
+    <div class="login-field">
+      <label for="loginUser">Username</label>
+      <input type="text" id="loginUser" name="username" autocomplete="username" placeholder="Enter username" required/>
+    </div>
+    <div class="login-field">
+      <label for="loginPass">Password</label>
+      <div class="pass-wrap">
+        <input type="password" id="loginPass" name="password" autocomplete="current-password" placeholder="Enter password" required/>
+        <button type="button" class="eye-btn" onclick="togglePass()" aria-label="Toggle password visibility">👁️</button>
+      </div>
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <button type="submit" class="login-btn" id="loginSubmitBtn">🔐 Unlock Admin Panel</button>
+    <div class="login-hint">
+      <a href="index.html">← Back to Website</a>
+    </div>
+  </form>
+</div>
+
 <!-- ===== MAIN ADMIN PANEL ===== -->
-<div class="admin-wrap" id="adminPanel" style="display:flex;">
+<div class="admin-wrap" id="adminPanel" style="display:none;">
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
@@ -436,7 +464,7 @@
           </div>
           <div class="form-group">
             <label>Clinic Google Calendar Booking URL (Kharar)</label>
-            <input type="url" id="contactClinic2BookingUrl" placeholder="https://calendar.app.google/8qHkwBWcFi6VQJq79"/>
+            <input type="url" id="contactClinic2BookingUrl" placeholder="https://calendar.app.google/vHR2KVxAexLZpnKWA"/>
           </div>
           <div class="ec-head" style="margin-top:16px;">🔗 Social Media Links</div>
           <div class="form-group">

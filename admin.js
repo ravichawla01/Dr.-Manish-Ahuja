@@ -6,10 +6,10 @@
 
 // ===== DEFAULT DATA =====
 const DEFAULTS = {
-  _updatedAt: 1797268500000,
-  credentials: { user: 'admin', pass: 'admin123' },
+  _updatedAt: 1797410500000,
+  credentials: { user: 'manishahuja2001', pass: 'Manish@2001' },
   seo: {
-    title: 'Dr. Manish Ahuja | Best Urologist & Robotic Surgeon in Mohali & Kharar | Max Superspecialty Hospital',
+    title: 'Dr. Manish Ahuja | Official Website – Best Urologist & Robotic Surgeon Mohali & Kharar',
     desc: 'Dr. Manish Ahuja (MBBS, MS, MCh) — Director Urology & Da Vinci Robotic Surgeon in Mohali & Kharar (21+ yrs, 14,000+ surgeries). Book Max Hospital or Clinic OPD.',
     keywords: 'Dr Manish Ahuja, Best Urologist in Mohali, Urologist in Kharar, Best Urologist in Chandigarh, Director Urology Max Superspecialty Hospital Mohali, Ahuja Diagnostic Centre Kidney Care Clinic Kharar, Da Vinci Robotic Surgery Mohali, HoLEP Mohali, Rezum Water Vapour Therapy Mohali, UroLift Mohali, HIVEC Therapy, Kidney Stone RIRS PCNL, Penile Implant, Peyronie\'s Disease, Andrologist Tricity',
     ogTitle: 'Dr. Manish Ahuja | Best Urologist & Robotic Surgeon in Mohali & Kharar',
@@ -20,7 +20,7 @@ const DEFAULTS = {
     line1: 'Advanced Urology &',
     line2: 'Robotic Surgery',
     line3: 'in Mohali',
-    subtitle: '<strong>Director – Urology | MBBS, MS, MCh | Laser &amp; Robotic Surgeon | Andrologist</strong> — 21+ years of excellence in minimally invasive urology, da Vinci robotic surgery, advanced endourology &amp; andrology at Max Superspecialty Hospital, Mohali.',
+    subtitle: '<strong>Dr. Manish Ahuja &mdash; Director – Urology | MBBS, MS, MCh | Laser &amp; Robotic Surgeon | Andrologist</strong> — 21+ years of excellence in minimally invasive urology, da Vinci robotic surgery, advanced endourology &amp; andrology at Max Superspecialty Hospital, Mohali.',
     badge: '',
     btn1: 'Book Consultation',
     btn2: "WhatsApp Dr. Ahuja's Team",
@@ -135,7 +135,7 @@ const DEFAULTS = {
     email: 'contact@drmanishahuja.com',
     website: 'www.drmanishahuja.com',
     bookingUrl: 'https://calendar.app.google/mxPdqcNZrv83dyRo8',
-    clinic2BookingUrl: 'https://calendar.app.google/8qHkwBWcFi6VQJq79',
+    clinic2BookingUrl: 'https://calendar.app.google/vHR2KVxAexLZpnKWA',
     fb: 'https://www.facebook.com/share/1M2RHvUx8v/?mibextid=wwXIfr',
     ig: 'https://www.instagram.com/drmanishahuja?avpt=MXZzNDd5NGJ0OXJmcg%3D%3D&utm_source=qr',
     yt: 'https://youtube.com/@drmanishahuja7664?si=NBCgMio97PUS_Dsb'
@@ -242,17 +242,22 @@ function removeStorage(key) {
   }
 }
 
+let _adminBooted = false;
 function init() {
   loadData();
   applySavedAdminImages();
   refreshDashboard();
+  _adminBooted = true;
   const fab = document.getElementById('fabPublish');
   if (fab) fab.style.display = 'flex';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  init();
-  showSection('dashboard');
+  if (isAuthenticated()) {
+    unlockAdminPanel();
+  } else {
+    lockAdminPanel();
+  }
 });
 
 function loadData() {
@@ -327,7 +332,7 @@ function loadData() {
   if (siteData.contact && (!siteData.contact.bookingUrl || siteData.contact.bookingUrl === 'https://calendar.app.google/pEAP6hYr2eLYeUj47')) {
     siteData.contact.bookingUrl = DEFAULTS.contact.bookingUrl;
   }
-  if (siteData.contact && !siteData.contact.clinic2BookingUrl) {
+  if (siteData.contact && (!siteData.contact.clinic2BookingUrl || siteData.contact.clinic2BookingUrl === 'https://calendar.app.google/8qHkwBWcFi6VQJq79')) {
     siteData.contact.clinic2BookingUrl = DEFAULTS.contact.clinic2BookingUrl;
   }
   if (siteData.contact) {
@@ -409,25 +414,109 @@ function showSaveStatus(ok = true) {
   }, 2500);
 }
 
-// ===== LOGIN & NAVIGATION STUBS =====
-function doLogin() { forceLogin(); }
-function forceLogin() {
-  const panel = document.getElementById('adminPanel');
-  if (panel) panel.style.display = 'flex';
+// ===== LOGIN & AUTHENTICATION =====
+let _sessionAuth = false;
+function getCredentials() {
+  const saved = getStorage('drAhujaCredentials');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.user && parsed.pass) {
+        if (parsed.user === 'admin' && parsed.pass === 'admin123') {
+          return DEFAULTS.credentials;
+        }
+        return parsed;
+      }
+    } catch (e) {}
+  }
+  return DEFAULTS.credentials;
+}
+
+function isAuthenticated() {
+  if (_sessionAuth) return true;
+  try {
+    return sessionStorage.getItem('drAhujaAdminAuth') === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function setAuthState(authed) {
+  _sessionAuth = !!authed;
+  try {
+    if (authed) sessionStorage.setItem('drAhujaAdminAuth', '1');
+    else sessionStorage.removeItem('drAhujaAdminAuth');
+  } catch (e) {}
+}
+
+function unlockAdminPanel() {
   const ls = document.getElementById('loginScreen');
   if (ls) ls.style.display = 'none';
-  init();
+  const panel = document.getElementById('adminPanel');
+  if (panel) panel.style.display = 'flex';
+  const err = document.getElementById('loginError');
+  if (err) err.textContent = '';
+  const lp = document.getElementById('loginPass');
+  if (lp) lp.value = '';
+  if (!_adminBooted) init();
+  else {
+    const fab = document.getElementById('fabPublish');
+    if (fab) fab.style.display = 'flex';
+  }
   showSection('dashboard');
-  const fab = document.getElementById('fabPublish');
-  if (fab) fab.style.display = 'flex';
 }
-function quickLogin() { forceLogin(); }
+
+function lockAdminPanel() {
+  setAuthState(false);
+  const panel = document.getElementById('adminPanel');
+  if (panel) panel.style.display = 'none';
+  const fab = document.getElementById('fabPublish');
+  if (fab) fab.style.display = 'none';
+  const ls = document.getElementById('loginScreen');
+  if (ls) ls.style.display = 'flex';
+  const err = document.getElementById('loginError');
+  if (err) err.textContent = '';
+  const lp = document.getElementById('loginPass');
+  if (lp) lp.value = '';
+  const lu = document.getElementById('loginUser');
+  if (lu) lu.focus();
+}
+
+function doLogin(event) {
+  if (event && event.preventDefault) event.preventDefault();
+  const userEl = document.getElementById('loginUser');
+  const passEl = document.getElementById('loginPass');
+  const errEl = document.getElementById('loginError');
+  const user = userEl ? userEl.value.trim() : '';
+  const pass = passEl ? passEl.value : '';
+  const creds = getCredentials();
+
+  if (user === creds.user && pass === creds.pass) {
+    setAuthState(true);
+    unlockAdminPanel();
+    toast('✅ Welcome back to Admin Panel!', 'success');
+  } else {
+    if (errEl) errEl.textContent = '❌ Invalid username or password';
+    if (passEl) {
+      passEl.value = '';
+      passEl.focus();
+    }
+    toast('❌ Incorrect username or password', 'error');
+  }
+  return false;
+}
+
 function resetPasswordToDefault() {
   removeStorage('drAhujaCredentials');
-  toast('✅ Credentials reset to admin / admin123', 'success');
+  toast('✅ Credentials reset to default user & password', 'success');
 }
+
 function doLogout() {
-  toast('🚪 Logged out — Refresh page to re-open dashboard', 'info');
+  if (window.EPrescriptionApp && window.EPrescriptionApp.lock) {
+    window.EPrescriptionApp.lock();
+  }
+  lockAdminPanel();
+  toast('🔒 Admin panel locked', 'info');
 }
 
 function togglePass() {
@@ -440,8 +529,7 @@ function changePassword() {
   const nw = document.getElementById('newPass').value;
   const conf = document.getElementById('confirmPass').value;
   const newUser = document.getElementById('newUser').value.trim();
-  const saved = getStorage('drAhujaCredentials');
-  const creds = saved ? JSON.parse(saved) : DEFAULTS.credentials;
+  const creds = { ...getCredentials() };
 
   if (curr !== creds.pass) { toast('❌ Current password incorrect', 'error'); return; }
   if (nw.length < 6) { toast('⚠️ Password must be at least 6 characters', 'warning'); return; }
@@ -1632,6 +1720,7 @@ function repairAndResetData() {
 
 // ===== KEYBOARD SHORTCUTS =====
 document.addEventListener('keydown', e => {
+  if (!isAuthenticated()) return;
   if (e.key === 'Escape') closeModal();
   if ((e.ctrlKey || e.metaKey) && e.key === 's') {
     e.preventDefault();
@@ -1639,10 +1728,6 @@ document.addEventListener('keydown', e => {
     if (savers[currentSection]) savers[currentSection]();
   }
 });
-
-// ===== INIT LOGIN =====
-const lp = document.getElementById('loginPass');
-if (lp) { lp.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); }); }
 
 // ===== SEO =====
 function loadSEOForm() {

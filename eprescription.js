@@ -12,6 +12,25 @@
   const PATIENT_UHID_KEY = 'drAhujaPatientsByUHID';
   const RX_SETTINGS_KEY = 'drAhujaRxSettings';
   const APPT_STORAGE_KEY = 'drAhujaAppointments';
+  const RX_AUTH_SESSION_KEY = 'drAhujaRxAuth';
+  const RX_CREDS = { user: 'manishahujaep', pass: 'Manish@2001' };
+
+  let _rxSessionAuth = false;
+  function isRxAuthenticated() {
+    if (_rxSessionAuth) return true;
+    try {
+      return sessionStorage.getItem(RX_AUTH_SESSION_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+  function setRxAuthenticated(val) {
+    _rxSessionAuth = !!val;
+    try {
+      if (val) sessionStorage.setItem(RX_AUTH_SESSION_KEY, '1');
+      else sessionStorage.removeItem(RX_AUTH_SESSION_KEY);
+    } catch (e) {}
+  }
 
   const CLINIC2_DEFAULT_NAME = 'Ahuja Diagnostic Centre & Kidney Care Clinic';
 
@@ -398,8 +417,69 @@
     state._lastLookupUhid = '';
   }
 
+  function renderLockScreen() {
+    if (!state.mountEl) return;
+    const info = getSiteContact();
+    state.mountEl.innerHTML = `
+      <div class="rx-lock-wrap" id="rxLockScreen">
+        <form class="rx-lock-card" id="rxLockForm" autocomplete="on">
+          <div class="rx-lock-badge">℞</div>
+          <h2 class="rx-lock-title">E-Prescription Login</h2>
+          <p class="rx-lock-sub">${esc(info.doctorName)} · ${esc(info.doctorRegNo)}</p>
+          <div class="rx-lock-field">
+            <label for="rxLoginUser">User ID</label>
+            <input type="text" id="rxLoginUser" name="username" autocomplete="username" placeholder="Enter E-Prescription user ID" required/>
+          </div>
+          <div class="rx-lock-field">
+            <label for="rxLoginPass">Password</label>
+            <div class="rx-lock-pass-wrap">
+              <input type="password" id="rxLoginPass" name="password" autocomplete="current-password" placeholder="Enter password" required/>
+              <button type="button" class="rx-lock-eye" id="rxEyeBtn" aria-label="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+          <div class="rx-lock-error" id="rxLoginError"></div>
+          <button type="submit" class="rx-lock-btn" id="rxLoginSubmit">🔓 Unlock E-Prescription</button>
+        </form>
+      </div>
+    `;
+    const form = document.getElementById('rxLockForm');
+    const userEl = document.getElementById('rxLoginUser');
+    const passEl = document.getElementById('rxLoginPass');
+    const errEl = document.getElementById('rxLoginError');
+    const eyeBtn = document.getElementById('rxEyeBtn');
+    if (eyeBtn && passEl) {
+      eyeBtn.onclick = () => {
+        passEl.type = passEl.type === 'password' ? 'text' : 'password';
+      };
+    }
+    if (form) {
+      form.onsubmit = e => {
+        e.preventDefault();
+        const u = userEl ? userEl.value.trim() : '';
+        const p = passEl ? passEl.value : '';
+        if (u === RX_CREDS.user && p === RX_CREDS.pass) {
+          setRxAuthenticated(true);
+          renderFull();
+          notify('🔓 E-Prescription unlocked!', 'success');
+        } else {
+          if (errEl) errEl.textContent = '❌ Invalid User ID or password';
+          if (passEl) {
+            passEl.value = '';
+            passEl.focus();
+          }
+          notify('❌ Invalid E-Prescription credentials', 'error');
+        }
+      };
+    }
+    if (userEl) userEl.focus();
+  }
+
   function renderFull() {
     if (!state.mountEl) return;
+    if (!isRxAuthenticated()) {
+      renderLockScreen();
+      return;
+    }
     const info = getSiteContact();
     const appts = getAppointments();
     const savedRx = loadSavedList();
@@ -429,6 +509,7 @@
             <button type="button" class="rx-btn rx-btn-success" id="rxPrintBtn">🖨️ Print / Save PDF</button>
             <button type="button" class="rx-btn rx-btn-wa" id="rxWaBtn">💬 Send WhatsApp</button>
             ${!state.standalone ? `<a class="rx-btn rx-btn-ghost" href="eprescription.html" target="_blank">↗️ Full Screen Tab</a>` : ''}
+            <button type="button" class="rx-btn rx-btn-ghost" id="rxLockBtn" title="Lock E-Prescription">🔒 Lock</button>
           </div>
         </div>
 
@@ -1242,6 +1323,13 @@
 
     const waBtn = document.getElementById('rxWaBtn');
     if (waBtn) waBtn.onclick = sendRxWhatsApp;
+
+    const lockBtn = document.getElementById('rxLockBtn');
+    if (lockBtn) lockBtn.onclick = () => {
+      setRxAuthenticated(false);
+      renderFull();
+      notify('🔒 E-Prescription locked', 'info');
+    };
   }
 
   function saveCurrentRx() {
@@ -1419,7 +1507,7 @@
     state.complaints = [appt.concern, appt.message].filter(Boolean).join(' — ');
     state.visitType = appt.type === 'video' ? 'Video Consult' : (found ? 'Follow-up' : 'OPD');
 
-    if (shouldRender !== false && state.mountEl) {
+    if (shouldRender !== false && state.mountEl && isRxAuthenticated()) {
       renderFull();
       notify(`℞ Loaded ${state.patientName}${found ? ' (Returning UHID: ' + state.uhid + ')' : ''}`, 'success');
     } else if (state.mountEl) {
@@ -1437,8 +1525,15 @@
     renderFull();
   }
 
+  function lock() {
+    setRxAuthenticated(false);
+    if (state.mountEl) renderFull();
+  }
+
   global.EPrescriptionApp = {
     init,
+    lock,
+    isAuthenticated: isRxAuthenticated,
     loadPatientFromAppointment,
     refresh: renderFull
   };

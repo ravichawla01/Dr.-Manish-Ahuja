@@ -159,7 +159,8 @@ function loadAdminData(directPayload) {
       if (h) {
         const h1 = document.querySelector('.hero-title');
         if (h1 && (h.line1 || h.line2 || h.line3)) {
-          h1.innerHTML = escHTML(h.line1 || '') + (h.line2 ? ' <br/><span class="gradient-text">' + escHTML(h.line2) + '</span>' : '') + (h.line3 ? '<br/>' + escHTML(h.line3) : '');
+          const kicker = h1.querySelector('.hero-kicker')?.outerHTML || '<span class="hero-kicker">Dr. Manish Ahuja &middot; Best Urologist in Mohali &amp; Kharar</span>';
+          h1.innerHTML = kicker + ' ' + escHTML(h.line1 || '') + (h.line2 ? ' <br/><span class="gradient-text">' + escHTML(h.line2) + '</span>' : '') + (h.line3 ? ' <br/>' + escHTML(h.line3) : '');
         }
 
         const sub = document.querySelector('.hero-subtitle');
@@ -401,7 +402,8 @@ function loadAdminData(directPayload) {
         if (c1Link && bUrl) c1Link.href = bUrl;
         const calClinicBtn = document.getElementById('book-clinic-calendar-btn');
         const c2Link = document.getElementById('appt-clinic2-link');
-        const c2Url = c.clinic2BookingUrl || defC.clinic2BookingUrl;
+        let c2Url = c.clinic2BookingUrl || defC.clinic2BookingUrl;
+        if (c2Url === 'https://calendar.app.google/8qHkwBWcFi6VQJq79' && defC.clinic2BookingUrl) c2Url = defC.clinic2BookingUrl;
         if (calClinicBtn && c2Url) calClinicBtn.href = c2Url;
         if (c2Link && c2Url) c2Link.href = c2Url;
         let c2Name = c.clinic2Name !== undefined ? c.clinic2Name : defC.clinic2Name;
