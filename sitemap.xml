@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.drmanishahuja.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.drmanishahuja.com/doctor.jpg</image:loc>
+      <image:title>Dr. Manish Ahuja - Director Urology and Robotic Surgeon, Max Superspecialty Hospital Mohali</image:title>
+      <image:caption>Dr. Manish Ahuja, MCh Urology, Robotic Surgeon &amp; Andrologist in Mohali and Kharar</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.drmanishahuja.com/davinci.jpg</image:loc>
+      <image:title>Da Vinci Robotic Surgery System at Max Superspecialty Hospital, Mohali</image:title>
+      <image:caption>Da Vinci Robotic Surgical System used by Dr. Manish Ahuja</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.drmanishahuja.com/logo_final.png</image:loc>
+      <image:title>Dr. Manish Ahuja Urology &amp; Robotic Surgery Logo</image:title>
+    </image:image>
   </url>
 </urlset>
